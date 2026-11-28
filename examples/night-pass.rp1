@@ -1,0 +1,25 @@
+rp/1 target=11 name="折页书店 · 夜读入场券" domain=mobile theme=enterprise-light
+palette:
+  $brand = #176258
+  $brand-soft = #E3F3EE
+  $bg = #F4F6F3
+page #ticket name="夜读入场券" device=iphone-17
+  phone-shell #shell title="折页书店" gap=14
+    label #issue [fillx24] "折页夜读社    /    第 024 期" fontSize=14 color=$brand fontWeight=700
+    label #title [fillx46] "夜读入场券" fontSize=32 fontWeight=700
+    label #subtitle [fillx28] "周五 19:30 开场   ·   二楼临窗阅览室" fontSize=15 color=$ink-2
+    dynamic-panel #pass [fillx174]
+      :state ticket_face
+        card #face [fillx170] padding=18 gap=8 fill=$brand-soft radius=8
+          label #type [fillx22] "读者席位   /   READER PASS" fontSize=13 color=$brand
+          label #seat [fillx50] "A 排  ·  07 座" fontSize=30 fontWeight=700
+          label #entry [fillx28] "19:00 起，凭席位号入场。" fontSize=15
+      :state entry_notes
+        card #notes [fillx170] padding=18 gap=8 fill=$brand-soft radius=8
+          label #type_notes [fillx22] "到店须知   /   BEFORE YOU GO" fontSize=13 color=$brand
+          label #door [fillx50] "从书店侧门入场" fontSize=24 fontWeight=700
+          label #bring [fillx28] "请带一本想交换的书，现场不售票。" fontSize=15
+    button #show_notes [fillx44] "查看入场须知"
+      +onClick [{"type":"set-panel-state","target":"pass","state":"entry_notes"}]
+    button #show_pass [fillx44] "返回票面" variant=secondary
+      +onClick [{"type":"set-panel-state","target":"pass","state":"ticket_face"}]

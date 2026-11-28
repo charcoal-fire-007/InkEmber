@@ -1,0 +1,8 @@
+{
+  "source": "./examples/night-pass.rp1",
+  "rp": "./generated/night-pass/v01/pass.rp",
+  "output": "./generated/night-pass/v02/pass.rp",
+  "operations": [
+    { "target": "ticket/show_notes", "property": "text", "value": "到店前读一读" }
+  ]
+}

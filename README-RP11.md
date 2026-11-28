@@ -1,10 +1,12 @@
-# Windows 使用说明 · Axure RP 11
+# 砚火 InkEmber · Windows 使用说明
+
+[返回项目首页](README.md)。下面从首次安装开始，使用同一张「夜读入场券」走完生成、改稿、预览。产品名是砚火，命令入口仍然是 `bin\axure.cmd`，已有的脚本不用改名。
 
 ## 1. 安装与准备
 
 ```powershell
-git clone https://github.com/charcoal-fire-007/axure-toolkit-rp11.git
-cd axure-toolkit-rp11
+git clone https://github.com/charcoal-fire-007/InkEmber.git
+cd InkEmber
 ```
 
 - 安装 **Node.js 18 或以上**（推荐 22 LTS 或更新版本）、**Python 3.11 或以上**（已验证 3.12）和 **Axure RP 11**。生成动态面板、表单等元件会使用本机 Axure 的安装资源。
@@ -24,7 +26,7 @@ $env:AXURE_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 ## 2. 生成可编辑的 .rp
 
 ```powershell
-.\bin\axure.cmd gen .\zee-rp\examples\authoring\rp11-panel.rp1 .\generated\v01\panel-demo.rp --version 11
+.\bin\axure.cmd gen .\examples\night-pass.rp1 .\generated\night-pass\v01\pass.rp --version 11
 ```
 
 这个示例本身声明了 `target=11`，不需要安装 RP 9。复用旧的 `target=9` 规格时，可以用 `--version 11` 显式指定新格式。没有声明版本的旧规格仍可以按 RP 9 工作，但需要相应版本的模板和安装资源。Windows 版主流程不依赖旧的 GUI 粘贴后端。
@@ -32,8 +34,8 @@ $env:AXURE_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 ## 3. 仅在需要时打开预览
 
 ```powershell
-.\bin\axure.cmd preview .\generated\v01\panel-demo.rp
-.\bin\axure.cmd preview .\generated\v01\panel-demo.rp --refresh
+.\bin\axure.cmd preview .\generated\night-pass\v01\pass.rp
+.\bin\axure.cmd preview .\generated\night-pass\v01\pass.rp --refresh
 .\bin\axure.cmd preview --status
 .\bin\axure.cmd preview --close
 ```
@@ -44,21 +46,21 @@ $env:AXURE_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 
 ## 4. 继续改稿而不覆盖上一版
 
-将下面的请求另存为仓库根目录下的 `revision.json`：
+仓库已经带有[可直接运行的改稿请求](examples/night-pass-revision.json)，不必自己填写 JSON。它指定第一版源码、第一版原型、第二版的输出位置，以及只改哪一个元件：
 
 ```json
 {
-  "source": "./zee-rp/examples/authoring/rp11-panel.rp1",
-  "rp": "./generated/v01/panel-demo.rp",
-  "output": "./generated/v02/panel-demo.rp",
-  "operations": [{"target": "home/show_details", "property": "text", "value": "查看详情"}]
+  "source": "./examples/night-pass.rp1",
+  "rp": "./generated/night-pass/v01/pass.rp",
+  "output": "./generated/night-pass/v02/pass.rp",
+  "operations": [{"target": "ticket/show_notes", "property": "text", "value": "到店前读一读"}]
 }
 ```
 
 ```powershell
-.\bin\axure.cmd revise .\revision.json
+.\bin\axure.cmd revise .\examples\night-pass-revision.json
 # 只有需要看效果时才运行：
-.\bin\axure.cmd preview .\generated\v02\panel-demo.rp
+.\bin\axure.cmd preview .\generated\night-pass\v02\pass.rp
 ```
 
 以新的目录和文件名保存每一版。运行后把结果返回的 `source` 和 `output` 作为下一次改稿的输入。若源码与 Axure 手改内容在同一项上冲突，默认拒绝覆盖。生成时引用的相对路径图片会和新源码一起保留；移动新源码时，带上返回的同名 `.images` 文件夹（如果有）。独立打开 `.rp` 不需要该文件夹；源码仍引用的绝对路径图片要留在原位置。
@@ -67,4 +69,15 @@ $env:AXURE_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 
 把本仓库和这份使用说明交给一个**能执行本机 Windows 命令**的 AI 即可。写原型源码时，可参考 [RP/1 语法](zee-rp/references/rp-language.md)与[示例](zee-rp/examples/authoring/)。比如说「生成一版，不用打开」，AI 调用 `gen`；说「标题改成‘预约挂号’，改完打开看看」，AI 调用 `revise` 后再调用 `preview`。不需要 Computer Use，也没有每次都打开预览的钩子。只能在云端执行命令的 AI 可以写源码，但无法直接操作你电脑上的 Axure。
 
-示例可在 Axure RP 11 预览中点击 `Show details` 切换到详情，再点 `Show overview` 返回。动态面板示例在 Axure RP 11.0.0.4127 上验证过打开、保存、重开和预览切换；这不代表所有元件和交互组合都已通过界面验收。
+可以直接这样交代 AI：「先读仓库首页和 Windows 使用说明。每次改稿都保留上一版，告诉我新 `.rp` 和源码在哪里。只有我说要看时才打开预览。」
+
+## 6. 遇到问题时
+
+| 现象 | 下一步 |
+| --- | --- |
+| 找不到空白模板，或者模板版本不对 | 用 RP 11 新建空白单页并保存，确认 `AXURE_BLANK_TEMPLATE_RP11` 指向这个文件，而不是安装目录。 |
+| 报错说输出文件已经存在 | 不要删除旧稿。选择新的版本目录；使用 `revise` 时同步更新请求中的 `output`。 |
+| 改稿报告手工修改与源码修改冲突 | 在上一版 `.rp` 和源码中对照提示的元件，先决定保留哪个改动，再提交新请求。 |
+| 文件已生成，但浏览器没有预览 | 确认正在使用已解锁的本机桌面；运行 `preview --status`，先处理 Axure 内的保存提示，再对已有 `.rp` 调用 `preview`。 |
+
+夜读票示例可在预览中点击「查看入场须知」（第二版为「到店前读一读」），再点「返回票面」。需要更小的交互样例时，可以看[仅包含一个面板和两个按钮的规格](zee-rp/examples/authoring/rp11-panel.rp1)。
