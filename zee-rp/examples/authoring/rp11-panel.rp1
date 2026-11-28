@@ -1,0 +1,12 @@
+rp/1 target=11 name="RP 11 Panel Demo" domain=mobile theme=enterprise-light
+page #home name="Panel Demo" device=iphone-17
+  phone-shell #shell title="RP 11 Panel Demo" gap=16
+    dynamic-panel #mode [fillx120]
+      :state overview
+        label #overview [fillx54] "Overview is active" fontSize=24
+      :state details
+        label #details [fillx54] "Details are active" fontSize=24
+    button #show_details [fillx44] "Show details"
+      +onClick [{"type":"set-panel-state","target":"mode","state":"details"}]
+    button #show_overview [fillx44] "Show overview" variant=secondary
+      +onClick [{"type":"set-panel-state","target":"mode","state":"overview"}]

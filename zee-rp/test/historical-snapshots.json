@@ -1,0 +1,576 @@
+{
+  "connector-single-cloner-roundtrip.rp": {
+    "filename": "connector-single-cloner-roundtrip.rp",
+    "category": "连接线",
+    "sha256": "80b28861d957297668281bd6eab66e62937be8062f6b4f0fcc2923bdca6df214",
+    "bytes": 49811,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "b44aee86822f6c18ded4cd86a297ca4d1273f96ff5edd1233cdb02760fa91f65"
+  },
+  "connector-double-preserved-roundtrip.rp": {
+    "filename": "connector-double-preserved-roundtrip.rp",
+    "category": "连接线",
+    "sha256": "3b936cc9f647126a92cfd8a6fe8f3ef405605521dbea065fe9d0d19d073562d5",
+    "bytes": 44464,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "bd0eefe2b4aa02dde9632257a608528b7ee5590cf46cfd1949f42182c3b3a2d5"
+  },
+  "connector-free-cloner-roundtrip.rp": {
+    "filename": "connector-free-cloner-roundtrip.rp",
+    "category": "连接线",
+    "sha256": "87837b667fe7526390860cd7f25f668b50d8435b7543b2e70edb716b1e86a683",
+    "bytes": 41886,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "637dece2a1ff8dbe89a5f465047803382849f65d0c548588e29bbf1a97e3c93f"
+  },
+  "listbox-multiselect-roundtrip.rp": {
+    "filename": "listbox-multiselect-roundtrip.rp",
+    "category": "ListBox",
+    "sha256": "be82b1172e1b865c2c1bfad3e3236e39dd5a8856c48a6d6f5427a9c9b3a0ff82",
+    "bytes": 41551,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "037883ec33f377cc9b8df449cf93cf1c784689ec8b157325d80ca1da0f9b55de"
+  },
+  "listbox-single-control.rp": {
+    "filename": "listbox-single-control.rp",
+    "category": "ListBox",
+    "sha256": "60c0b015a124b169d3b566d528d80e28043d79a4fee9e82d7a66e3e381d2a835",
+    "bytes": 41547,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "c6890dd14a7e27f13dbb10dd5a0b8728130f8d74c78971dc5c36fdc42dca7b88"
+  },
+  "table-native-writer-roundtrip.rp": {
+    "filename": "table-native-writer-roundtrip.rp",
+    "category": "原生表格",
+    "sha256": "61bba26912b4cc73b412b5b11a687844bec3c56fc152fa09c43f1757e0917fb4",
+    "bytes": 44723,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "784034cfcbcb4c0ac876895f3765f7b9b665458291a820e219e38be902185e8e"
+  },
+  "table-expanded-roundtrip.rp": {
+    "filename": "table-expanded-roundtrip.rp",
+    "category": "原生表格",
+    "sha256": "9bd33c9ff1a0f024cbb154d13ccca7eb5338b19b0e0888b7db51961849d510c8",
+    "bytes": 47326,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "33fb2e9fa21850bfb863d385f2de2e4f5eaa9c1c1af7c134466b8c37ab529d7e"
+  },
+  "table-expanded-gui-edit.rp": {
+    "filename": "table-expanded-gui-edit.rp",
+    "category": "原生表格",
+    "sha256": "bd35282c3e801ac4facd08bdf86c5fc53e52c754f9f48f176243ca6a2fd5b704",
+    "bytes": 57875,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "47946469011f767750da6be88491aa812e9622a08639d7a8f4163fdd2785fc57"
+  },
+  "richtext-hyperlink-template.rp": {
+    "filename": "richtext-hyperlink-template.rp",
+    "category": "富文本-链接",
+    "sha256": "1c84fc5e2345032e2d92e7a9892741eb8d441e8fefcc7f00b0f022c8278c0eb2",
+    "bytes": 62635,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "871d8f849a8a060d309cdf8ae5eb19dea721a56c4975a53931b4b54590cd7a5c"
+  },
+  "richtext-whole-block-v2-roundtrip.rp": {
+    "filename": "richtext-whole-block-v2-roundtrip.rp",
+    "category": "富文本",
+    "sha256": "76ca0f7fc9ca72c1148e5b6e3ddea7413b0f12d91f0a9fc526f677d5268c9e8e",
+    "bytes": 53952,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "d271d890106f3c6720eb35dacb67ba0ea8627414ae93a28399d2b7117e8cdd10"
+  },
+  "richtext-v2-gui-edit.rp": {
+    "filename": "richtext-v2-gui-edit.rp",
+    "category": "富文本",
+    "sha256": "00808da56d28dc022e1824591cc1bf618fc49736ce3559c7052afe7e3a9e7a10",
+    "bytes": 55294,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "0dc6a6b9dffe3dc2713d154e777c56beecdce594d089ddfee54f168f5b6a557d"
+  },
+  "panel-nested-two-level-roundtrip.rp": {
+    "filename": "panel-nested-two-level-roundtrip.rp",
+    "category": "面板-嵌套",
+    "sha256": "72124855c1347973722409228eec1ee17956e509790a2ba0fc773a569197fd76",
+    "bytes": 71141,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "92456a7ac07dd7be2273a11fea67b5834cc9a7fbc1ddcacfc4c71bde51b12699"
+  },
+  "panel-nested-three-level-gui-edit.rp": {
+    "filename": "panel-nested-three-level-gui-edit.rp",
+    "category": "面板-嵌套",
+    "sha256": "73c1435959c904bcf97e12fff434d83ba1eae5bb3ed67a46f9d841ba136b0fa8",
+    "bytes": 81734,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "43d5b28a9501d2422d9b17254b16aa834b88f6cbaf6adcf8a3e8c727b5d6cbbf"
+  },
+  "panel-image-appended-right-roundtrip.rp": {
+    "filename": "panel-image-appended-right-roundtrip.rp",
+    "category": "面板-内嵌图片",
+    "sha256": "7a64d0d5a37c986c325305b81f0a9ffe2decff98309f73086e8e3751c8c73655",
+    "bytes": 68506,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "faf5502de3ba629664f85bb6a49c1ccf940e2bc5e75245b2cabbe2d829bf3f90"
+  },
+  "panel-image-gui-edit.rp": {
+    "filename": "panel-image-gui-edit.rp",
+    "category": "面板-内嵌图片",
+    "sha256": "c96e18e1db66997fbf092b9c1e38b4e6982aeeec7b0abbb29d21a4286ea46890",
+    "bytes": 77013,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "d398929a69126a547142e46ce815d477f3381ce219dc8be66d344ca8b86f361d"
+  },
+  "panel-repeater-direct-roundtrip.rp": {
+    "filename": "panel-repeater-direct-roundtrip.rp",
+    "category": "面板-中继器",
+    "sha256": "7e5c235631124180a4d03aae7f9b73e11daa2f1e3d851a8cae873aab52ece81b",
+    "bytes": 54994,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "152a5f06329b82219f952b3f966f04a399598bb9ebdd273beb8a8a855bbd4c83"
+  },
+  "panel-repeater-gui-edit.rp": {
+    "filename": "panel-repeater-gui-edit.rp",
+    "category": "面板-中继器",
+    "sha256": "fe5c3630aedeae590cc480dcf42d2e695fd9903dac64701f54ab4cfda842788e",
+    "bytes": 61344,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "6f56a4f823803265b686e44b5bd8737ee58c8f1aea360a1186fc59aa8399d432"
+  },
+  "panel-master-twins-gui.rp": {
+    "filename": "panel-master-twins-gui.rp",
+    "category": "面板-母版",
+    "sha256": "2fa1000b63816dcf2d5166600024c22fa642695346b968e4047fa52068cb328e",
+    "bytes": 60469,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "ebd17a691e268ee70bf1661401dc5a3a454e609a2898758b9863e3cd7892a393"
+  },
+  "panel-master-dependency-panel-gui-edit.rp": {
+    "filename": "panel-master-dependency-panel-gui-edit.rp",
+    "category": "面板-母版",
+    "sha256": "694c0057daf37b2d40c4b5cf87701ef210312bb8ccdd10a07095da6cd59905b2",
+    "bytes": 89742,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "1b8a1542d3926159371d9f63fad407185a0a26dd05fbccf641816e44df20219b"
+  },
+  "master-override-writer-image-roundtrip.rp": {
+    "filename": "master-override-writer-image-roundtrip.rp",
+    "category": "面板-覆盖",
+    "sha256": "d3443ec91f9aeae1ecd47e8d1384e06c6d18a36dbec2cc6ca3045e837e9fedb3",
+    "bytes": 104218,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "aba4e80cde828fa45dea6f83987b956d5722f2c1c8ab08e9dcd391ce6c6d3708"
+  },
+  "master-override-import-dependency-gui-edit.rp": {
+    "filename": "master-override-import-dependency-gui-edit.rp",
+    "category": "面板-覆盖",
+    "sha256": "f3fddd8ef9476d1a528fbd8b7f2e1ef2c6bd25b1b7c95af0930fd4ba0d8c0bff",
+    "bytes": 93638,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "325aa9b4099d07ef5e82489a1b75a51f2f769f8e3a7ae79f878970170aa5e0f9"
+  },
+  "panel-replace-roundtrip.rp": {
+    "filename": "panel-replace-roundtrip.rp",
+    "category": "面板-替换",
+    "sha256": "c0acebed346edaed9c4b743d2116f2cb3298515c4df1352b87893228b1b595b1",
+    "bytes": 64036,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "a9246c3956b649715758e3bd49058afab89a5763b2a49f713f6d3ca0e46e8ace"
+  },
+  "panel-replace-gui-edit.rp": {
+    "filename": "panel-replace-gui-edit.rp",
+    "category": "面板-替换",
+    "sha256": "eeff2afc1494ab450ee28dbe411caf8af2e18eab0cdf2e65e368107f94a225a2",
+    "bytes": 62949,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "ff5e39239fa639ed5d6b542741dd12334b0ed0d4b2e18e8cc0251b18a561458d"
+  },
+  "var-set-counter-roundtrip.rp": {
+    "filename": "var-set-counter-roundtrip.rp",
+    "category": "变量与条件",
+    "sha256": "1ec3bc0a2422a5bb8c2d72050fbeba8d59f04ab124bceec71b05be26c352efcc",
+    "bytes": 45972,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "ff6b58515e3d86e821afd0f3be30910ec5820e9e9b5a07bcf7cc83b70c0fbe0f"
+  },
+  "var-set-from-widget-roundtrip.rp": {
+    "filename": "var-set-from-widget-roundtrip.rp",
+    "category": "变量与条件",
+    "sha256": "329013e87a3b6c0536b1db38c24dfbdc0dfba3a8e7fdb18289dd3fdf749b2770",
+    "bytes": 46583,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "e99dd585dd392a7621efda62e1a520ed6f0167614afcb424cc5e6d97d4b7a196"
+  },
+  "tree-expandable-branch-isolated-roundtrip.rp": {
+    "filename": "tree-expandable-branch-isolated-roundtrip.rp",
+    "category": "树",
+    "sha256": "2968399c1ee1d48680f76217b9f33c71799a66b47a77bcd81aa574d72ff718ee",
+    "bytes": 536121,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "0ca62b71eba5ed6615259a78771ec1a53eea1f2c4ffe57b67f307169bb796d28"
+  },
+  "adaptive-labels-resumed-roundtrip.rp": {
+    "filename": "adaptive-labels-resumed-roundtrip.rp",
+    "category": "自适应",
+    "sha256": "f05c474b3eabeb6c6789c0f5363c7f0642fb144c211ec727c6ff24ee404cb348",
+    "bytes": 529235,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "883dcafba3a1e7bce28a10b07aee9548cfb30d3d44e6d6881ebc34f06c5b31a2"
+  },
+  "adaptive-repeater-views-final.rp": {
+    "filename": "adaptive-repeater-views-final.rp",
+    "category": "自适应",
+    "sha256": "e32d3416593bf49a69ec717f8174c8e43703ed2b3e600d26337e00fd36a896fb",
+    "bytes": 531203,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "6c815042ada0e2bc69787ad495cf3e9013eeb408358f218bc40bebdc4fee9083"
+  },
+  "blank-ui-native.rp": {
+    "filename": "blank-ui-native.rp",
+    "category": "空白工程/页面",
+    "sha256": "9696a206d4040f332d138c5fabcac2a6b9d93faa6fe4ff469a7c7891fa7079a5",
+    "bytes": 40675,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "9b15bd8e26a2e1f1d29626ff794e7681aeb5b0083d16caab66969cbed83d8c4e"
+  },
+  "blank-page-in-existing-project-v2-gui.rp": {
+    "filename": "blank-page-in-existing-project-v2-gui.rp",
+    "category": "空白工程/页面",
+    "sha256": "d24c80e29afe6a2d655337ee866bb97e91de259c07e67ee6f20c99a0dcff611c",
+    "bytes": 531994,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "43caa50cd1546f0245c34ea0267e7e9e4b87942267d2f4b608a409e0e6941296"
+  },
+  "blank-page-prototype-starter-gui.rp": {
+    "filename": "blank-page-prototype-starter-gui.rp",
+    "category": "空白工程/页面",
+    "sha256": "0d856d9884f01149367d688431c0cb0ab1790994de3e01b7d97c5652468192a0",
+    "bytes": 563976,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "8f6dd087596631d29ee874a6151887f39be4a4a6be9ef31389a65505693fc99e"
+  },
+  "master-state-form-source.rp": {
+    "filename": "master-state-form-source.rp",
+    "category": "panel-state-ownership",
+    "sha256": "0a352060a57d86ec4f965da371fdbbcb86afdc4473cd39bd6503f87533ecb3e7",
+    "bytes": 43631,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "927464287a3a3c2a6e0350a9a26d3434f095e0d133355ad3b0e97fcdbadda0a3"
+  },
+  "panel-direct-image-base.rp": {
+    "filename": "panel-direct-image-base.rp",
+    "category": "母版实例覆盖",
+    "sha256": "b2f1a75fa094f94c7c499e2d5082144ca0efeaea80fdb99007d6e58229addd5c",
+    "bytes": 85524,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "2deb474c8f7656793da149a55cfbe667a821cf01f16021c6d1965a3013a4a161"
+  },
+  "master-direct-image-base.rp": {
+    "filename": "master-direct-image-base.rp",
+    "category": "母版实例覆盖",
+    "sha256": "a6451eecf3b84a947a9320e8dc818bb9e1b5a81ad9bac5041a37fdc690794d6f",
+    "bytes": 100405,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "0fac319f3144397b5f31e2421aa1e5bdeead0d7d4ec85770bb40e1ac39589f8b"
+  },
+  "master-repeater-import.rp": {
+    "filename": "master-repeater-import.rp",
+    "category": "面板-中继器",
+    "sha256": "61dbdaa172aad6ef91ee088318931c0e296dd1b9996bbd6f45dcfdf1b5faffc8",
+    "bytes": 71663,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "6477757f4297a505177b2b521a051e92fb0831258b1fa5ffbf6061dabcc9d436"
+  },
+  "master-repeater-nested-import.rp": {
+    "filename": "master-repeater-nested-import.rp",
+    "category": "面板-中继器",
+    "sha256": "e74f668b518299ca2e5cbf9a9f38a5e09c10d5e972f23d5ad6800dbb8de0a3de",
+    "bytes": 78984,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "aff905da431e51660c5d49504314ac410ab12035b4fd561e56b743f96e40d7ab"
+  },
+  "layer-page-replace.rp": {
+    "filename": "layer-page-replace.rp",
+    "category": "panel-state-ownership",
+    "sha256": "6167bdd78ffe94931c23ad716e6ee2d37e7b3fa91016d5c43a7afb4920bfee80",
+    "bytes": 76929,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "141e73c9b662b2205d2f8774b098830da53005264e583156f05d5392b1b5a5a9"
+  },
+  "layer-master-append.rp": {
+    "filename": "layer-master-append.rp",
+    "category": "panel-state-ownership",
+    "sha256": "4b7dd9bf4145c164abf32f33804ca7ba99241bd9274fd9e11e595aa81877831d",
+    "bytes": 90848,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "0f3b11c7ae815c86682d4068600a6587b9298bb9400ace255eb7541c79163260"
+  },
+  "scroll-horizontal-verified.rp": {
+    "filename": "scroll-horizontal-verified.rp",
+    "category": "滚动动作",
+    "sha256": "af141ebf68b570e77d0db74e59b595afdc9738d3a7e84aaece257a24cefd4b24",
+    "bytes": 45013,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "4932b06ff596e4840a96373becf62859c7a6db7062e7ff1f11ccc28a2fb8b371"
+  },
+  "scroll-swing-verified.rp": {
+    "filename": "scroll-swing-verified.rp",
+    "category": "滚动动作",
+    "sha256": "8a2bd36575736502c0e17cfc8b4913a7bb60f4a360e23b44489242078dfa5fcb",
+    "bytes": 45022,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "dcb77497802000cd8e320d4283a71955687b1172abbf87b3e2e5b0045a978433"
+  },
+  "scroll-gui-reopened.rp": {
+    "filename": "scroll-gui-reopened.rp",
+    "category": "滚动动作",
+    "sha256": "31f26e728e49dc8b6850121f45f3dc1c9d52b0c66ec144584202ebe8e540f15b",
+    "bytes": 45324,
+    "records": {
+      "unparseable": 0
+    },
+    "counts": {
+      "danglingRefs": 0,
+      "problems": 0
+    },
+    "summarySha256": "7f061eda72dccb8647f820ddd1faa527be5920cbe3381d3a8a32ef4590c690e9"
+  }
+}

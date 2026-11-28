@@ -1,0 +1,21 @@
+# Local runtimes, configuration and editor files
+.tools/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+.DS_Store
+
+# Blank templates, personal prototypes and generated files
+/data/
+/revision.json
+*.rp
+*.rplib
+*.rp.baseline.json
+*.rp.assets/
+*.rp1.images/
+generated/
+outputs/
+.revision-*/
