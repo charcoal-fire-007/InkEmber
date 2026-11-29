@@ -2,9 +2,9 @@
 
 **AI驱动Axure画原型图**
 
-把需求交给能在本机执行命令的 AI，让它生成 **Axure RP 11 可编辑的 `.rp` 文件**。不是一张截图，也不是只能在浏览器里看的网页。拿到文件后，可以在 Axure 中继续调整文字、元件、页面和交互，也可以让 AI 接着改下一版。
+把需求交给能在本机执行命令的 AI，让它生成 **Axure RP 11 可编辑的 `.rp` 文件**。在 Axure 里可以单独选中标题改文字、移动卡片、替换图片，也能打开「交互」面板修改事件和动作。想看和贴一张图有什么区别？直接看[成品与元件拆分对照](#效果展示)。
 
-[交给 AI](#交给-ai) · [快速开始](#快速开始) · [效果展示](#效果展示) · [项目架构](#项目架构)
+[效果展示](#效果展示) · [交给 AI](#交给-ai) · [快速开始](#快速开始) · [项目架构](#项目架构)
 
 ## 交给 AI
 
@@ -59,21 +59,62 @@ $rp = '.\generated\service-desk\v01\workspace.rp'
 
 ## 效果展示
 
-以下是砚生成的原型效果，GitHub 上可以直接看图，无需下载 `.rp`。这些是展示图，不是在线 Demo。
+**左边看成品，右边看打开 `.rp` 后能改什么。** 蓝框是独立元件的边界，黄色闪电标出已有交互。Skills 社区右图截自 Axure RP 11 编辑器；其余右图按实际 `.rp` 的元件坐标和事件标注。GitHub 上可以直接看图，图片本身不是在线原型。
 
-**桌面 Web · FORMA Audio Field 01** — 高保真耳机商品详情页，包含商品图册、规格区和购买面板。下图为编译器渲染的初始画面。[查看示例源码](examples/forma-audio/product.rp1)
+### 桌面 Web · Skills 社区
 
-![FORMA Audio Field 01：耳机商品详情、商品图册与规格区](docs/images/forma-field-01.jpg)
+<table>
+  <tr><th width="50%">原型效果 · 高保真还原</th><th width="50%">编辑结构 · Axure RP 11 实拍</th></tr>
+  <tr>
+    <td><a href="docs/images/skills-community-preview.png"><img src="docs/images/skills-community-preview.png" width="960" alt="Skills 社区首页：导航、横幅、搜索和技能卡片"></a></td>
+    <td><a href="docs/images/skills-community-editor.png"><img src="docs/images/skills-community-editor.png" width="960" alt="同一页面的 Axure 可编辑版：标题、图标、卡片文字和输入框各自有边界，支持交互的元件带黄色闪电"></a></td>
+  </tr>
+</table>
 
-**桌面 Web · 门店运维台** — 原生中继器、筛选、详情面板和表单。下图截自 Axure RP 11 浏览器预览。
+右图的导航文字、卡片标题、计数和搜索框能分别修改；Logo、品牌小图和部分横幅装饰是可替换的图片元件。左图是像素还原版，右图是独立编辑的重建版，字体细节略有差别。
 
-![门店运维台：桌面 Web 工单队列，截自 Axure RP 11 浏览器预览](docs/images/service-desk-queue.png)
+[下载可编辑 `.rp`（ZIP）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/skills-community-editable.zip) · 解压后用 Axure RP 11 打开。案例参考 [ModelScope Skills 中心](https://modelscope.cn/)，仅用于展示还原与编辑能力。
 
-**移动端 · 周末轻徒步** — 内嵌地图、动态面板和收藏状态。
+<details>
+  <summary>放大看黄色闪电：搜索提示、点击关闭</summary>
+  <p><img src="docs/images/skills-community-interactions.png" alt="Axure 编辑器截图局部：搜索框聚焦和失焦时切换提示，点击知道了隐藏提示"></p>
+</details>
 
-<img src="docs/images/trail-mobile-preview.png" width="300" alt="周末轻徒步：包含地图、路线概览与收藏按钮的移动端原型，截自 Axure RP 11 浏览器预览">
+### 桌面 Web · FORMA Audio Field 01
 
-想参考写法：[桌面工作台源码](examples/service-desk/workspace.rp1) · [移动端动态面板入门](examples/mobile-panel.rp1) · [更多示例](examples/)
+<table>
+  <tr><th width="50%">原型效果 · 商品详情</th><th width="50%">编辑结构 · 图册、规格与按钮</th></tr>
+  <tr>
+    <td><a href="docs/images/forma-field-01.jpg"><img src="docs/images/forma-field-01.jpg" width="800" alt="FORMA Audio Field 01 耳机详情成品，编译器渲染"></a></td>
+    <td><a href="docs/images/forma-field-01-widgets.png"><img src="docs/images/forma-field-01-widgets.png" width="800" alt="耳机详情元件边界：主图动态面板、独立价格和规格文本，以及带交互的购买按钮"></a></td>
+  </tr>
+</table>
+
+主图是动态面板，商品照可替换；价格、规格和按钮独立编辑。配色按钮与主图、库存状态联动，购买按钮可唤出购物袋面板。[查看示例源码](examples/forma-audio/product.rp1)
+
+### 桌面 Web · 门店运维台
+
+<table>
+  <tr><th width="50%">原型效果 · 工单队列</th><th width="50%">编辑结构 · 中继器与原生输入框</th></tr>
+  <tr>
+    <td><a href="docs/images/service-desk-queue.png"><img src="docs/images/service-desk-queue.png" width="680" alt="门店运维台工单队列，Axure RP 11 浏览器预览"></a></td>
+    <td><a href="docs/images/service-desk-widgets.png"><img src="docs/images/service-desk-widgets.png" width="680" alt="工单队列元件边界：侧栏筛选、搜索输入框、原生中继器与首行模板"></a></td>
+  </tr>
+</table>
+
+列表使用 Axure 原生中继器，改一份行模板就能影响所有工单行；筛选和查看详情均有原生事件。[查看示例源码](examples/service-desk/workspace.rp1) · [查看分派面板截图](docs/images/service-desk-assign.png)
+
+### 移动端 · 周末轻徒步
+
+<table>
+  <tr><th width="50%">原型效果 · 路线概览</th><th width="50%">编辑结构 · 地图、页签与收藏</th></tr>
+  <tr>
+    <td align="center"><a href="docs/images/trail-mobile-preview.png"><img src="docs/images/trail-mobile-preview.png" width="260" alt="移动端徒步原型默认态，Axure RP 11 浏览器预览"></a></td>
+    <td align="center"><a href="docs/images/trail-mobile-widgets.png"><img src="docs/images/trail-mobile-widgets.png" width="260" alt="徒步页元件边界：独立地图、标题、数据、动态面板及带闪电的页签和收藏按钮"></a></td>
+  </tr>
+</table>
+
+地图是独立图片，标题和路线数据可以改字；页签切换动态面板状态，收藏按钮可切换显示状态。[查看切换并收藏后的实测画面](docs/images/trail-mobile-saved.png) · [参考动态面板入门源码](examples/mobile-panel.rp1)
 
 ## 项目架构
 

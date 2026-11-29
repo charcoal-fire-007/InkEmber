@@ -9,3 +9,5 @@
 | `examples/mobile-panel.rp1`、`tests/` | 动态面板例子、少量测试素材和浏览器验收用的 CDP 客户端；CDP 客户端不参与生成与改稿。 |
 
 FORMA Audio 商品照片不适用源码的 MIT 许可，详情见[示例素材署名](examples/forma-audio/README.md#参考和图片许可)。
+
+Skills 社区展示图与可编辑示例参考 [ModelScope Skills 中心](https://modelscope.cn/)。示例保留的界面图形及第三方品牌标识不适用仓库源码的 MIT 许可；权利归各自权利人，示例与 ModelScope 官方无隶属关系。
