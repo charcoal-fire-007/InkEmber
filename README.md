@@ -10,13 +10,11 @@
 | 「保留上一版，首页改成左右分栏，改完打开预览。」 | 用 `revise` 生成新版，再调用 `preview`。 |
 | 「打开刚才那版，不要重新生成。」 | 对现有 `.rp` 调用 `preview`。 |
 
-**砚是本地 CLI**，不内置模型，不需要 API Key、MCP 或 Computer Use。云端 AI 可以写 `.rp1`，但不能替你操作本机 Axure；按下方步骤在 Windows 上运行即可。
+**砚是本地 CLI**，不内置模型，无需 API Key、MCP 或 Computer Use。云端写 `.rp1`，本机运行。
 
 ## 效果展示
 
-### 桌面 Web · Skills 社区
-
-**原型效果 · 高保真还原**
+### 桌面 Web · Skills 社区 — 高保真原型
 
 [![Skills 社区首页：导航、横幅、搜索和技能卡片](docs/images/skills-community-preview.png)](docs/images/skills-community-preview.png)
 
@@ -24,9 +22,9 @@
 
 [![Skills 社区可编辑版：蓝框标出独立元件，黄色闪电标出已有交互](docs/images/skills-community-editor.png)](docs/images/skills-community-editor.png)
 
-编辑版的导航文字、卡片标题、计数和搜索框能分别修改；Logo、品牌小图和部分横幅装饰是可替换的图片元件。编辑版是独立重建的，字体细节与像素还原版略有差别。
+文字、卡片和搜索框可单独编辑，Logo 和装饰图可替换。重建版字体与还原图略有差异。
 
-[下载可编辑 `.rp`（ZIP）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/skills-community-editable.zip) · 解压后用 Axure RP 11 打开。案例参考 [ModelScope Skills 中心](https://modelscope.cn/)，仅用于展示还原与编辑能力。
+[下载可编辑 `.rp`（ZIP）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/skills-community-editable.zip) · 解压后用 Axure RP 11 打开 · 参考 [ModelScope Skills 中心](https://modelscope.cn/)
 
 <details open>
   <summary>放大看黄色闪电：搜索提示、点击关闭</summary>
@@ -43,7 +41,7 @@
   </tr>
 </table>
 
-主图是动态面板，商品照可替换；价格、规格和按钮独立编辑。配色按钮与主图、库存状态联动，购买按钮可唤出购物袋面板。[查看示例源码](examples/forma-audio/product.rp1)
+主图和购物袋是动态面板，价格与规格可编辑，配色联动主图和库存。[示例源码](examples/forma-audio/product.rp1)
 
 ### 桌面 Web · 门店运维台
 
@@ -55,7 +53,7 @@
   </tr>
 </table>
 
-列表使用 Axure 原生中继器，改一份行模板就能影响所有工单行；筛选和查看详情均有原生事件。[查看示例源码](examples/service-desk/workspace.rp1) · [查看分派面板截图](docs/images/service-desk-assign.png)
+原生中继器复用工单行模板，支持筛选和详情交互。[示例源码](examples/service-desk/workspace.rp1) · [分派面板截图](docs/images/service-desk-assign.png)
 
 ### 移动端 · 周末轻徒步
 
@@ -67,7 +65,7 @@
   </tr>
 </table>
 
-地图是独立图片，标题和路线数据可以改字；页签切换动态面板状态，收藏按钮可切换显示状态。[查看切换并收藏后的实测画面](docs/images/trail-mobile-saved.png) · [参考动态面板入门源码](examples/mobile-panel.rp1)
+地图可替换，页签切换动态面板，收藏按钮可切换状态。[收藏后截图](docs/images/trail-mobile-saved.png) · [动态面板入门](examples/mobile-panel.rp1)
 
 ## 快速开始
 
@@ -88,7 +86,7 @@ New-Item -ItemType Directory -Path .\data -Force | Out-Null
 
 ### 2. 跑通生成、改稿和预览
 
-先用仓库附带的源码检查环境是否就绪。下面是可以按顺序执行的三个独立命令；只想生成文件，跑第一条即可。
+按顺序运行生成、改稿和预览；只想生成文件，跑第一条即可。
 
 ```powershell
 $src = '.\examples\service-desk\workspace.rp1'
@@ -117,10 +115,10 @@ $rp = '.\generated\service-desk\v01\workspace.rp'
 
 | 模块 | 职责 |
 | --- | --- |
-| [`bin/`](bin/) · CLI | 给 AI 和人提供同一套入口：`gen`、`revise`、`preview`。用 `help` 可查看其他命令。 |
-| [`engine/`](engine/) · 原生引擎 | 解析 RP/1 的页面、布局、数据和交互，检查后直接写入 Axure 文件；不通过画布模拟点击或粘贴元件。 |
-| [`revise.mjs`](engine/scripts/revise.mjs) · 版本改稿 | 对照生成时的基线、当前源码和 Axure 手改内容，生成新稿。支持的修改会合并；两边对同一属性给出不同结果时，默认报告冲突，不覆盖原稿。 |
-| [`tools/preview-windows.py`](tools/preview-windows.py) · 预览 | 仅在收到预览命令时打开本机 Axure RP 11 并触发浏览器预览。生成和改稿不依赖它。 |
+| [CLI](bin/) | 统一入口：`gen`、`revise`、`preview`；其他命令见 `help`。 |
+| [原生引擎](engine/) | 校验 RP/1 后直接写入 Axure 文件，不靠画布点击或粘贴。 |
+| [版本改稿](engine/scripts/revise.mjs) | 按基线合并源码和 Axure 手改；有冲突则报告，不覆盖原稿。 |
+| [本机预览](tools/preview-windows.py) | 仅按需打开 Axure 和浏览器预览，不影响生成或改稿。 |
 
 ## 来源与许可
 
