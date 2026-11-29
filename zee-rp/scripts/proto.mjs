@@ -448,6 +448,12 @@ export function buildInteractiveRp(
     const start = buildStage(stage.mainAxvgPath ?? stage.axvgPath);
     stageReport.push({ page:label, role:'scene', ...stageInfo(start) });
     let buffer = dedupStagePageNames(stageBuffer(start),prefix);
+    for (const repeater of stage.repeaters ?? []) {
+      const row = assemble(repeater.item,`${label}/${repeater.name}/item`,repeater.name);
+      buffer = createNativeRepeater(buffer,row,repeater);
+    }
+    buffer = materializeInputs(buffer,stage.nativeInputs ?? [],label);
+    // Native insertion appends to the layer. Panel overlays must cover rows and inputs.
     for (const dp of stage.dynamicPanels ?? []) {
       buffer = createPanel(buffer, {pageName:'Page 1',name:dp.name,states:dp.states.map(s=>s.name),x:dp.x,y:dp.y,width:dp.w,height:dp.h}).file;
       for (const state of dp.states) {
@@ -457,11 +463,6 @@ export function buildInteractiveRp(
       }
       panelReports.push({page:label,panel:dp.name,states:dp.states.map(s=>s.name)});
     }
-    for (const repeater of stage.repeaters ?? []) {
-      const row = assemble(repeater.item,`${label}/${repeater.name}/item`,repeater.name);
-      buffer = createNativeRepeater(buffer,row,repeater);
-    }
-    buffer = materializeInputs(buffer,stage.nativeInputs ?? [],label);
     return applyNativeWidgetStyles(buffer, stage.nativeStyles ?? []);
   };
 

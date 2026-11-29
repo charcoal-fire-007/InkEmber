@@ -1,0 +1,8 @@
+{
+  "source": "./examples/service-desk/workspace.rp1",
+  "rp": "./generated/service-desk/v01/workspace.rp",
+  "output": "./generated/service-desk/v02/workspace.rp",
+  "operations": [
+    { "target": "desk/heading", "property": "text", "value": "门店服务队列" }
+  ]
+}

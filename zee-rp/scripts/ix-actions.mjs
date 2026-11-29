@@ -1056,7 +1056,8 @@ export function addInteractions(file, target, interactions, { replaceEvent = fal
           const filterInfo = info('Axure:AddFilterToRepeaterInfo', {
             RemoveOtherFilters: bool(spec.removeOthers !== false),
             Label: str(spec.label ?? ''),
-            Filter: ref(targetVersion === 9 ? filterExprId : literal('').id),
+            // RP 11 also reads the rule from Filter in expression mode.
+            Filter: ref(spec.predicate || targetVersion === 9 ? filterExprId : literal('').id),
             UseCondition: bool(!!spec.condition),
             Condition: ref(condition.id),
             FilterComboType: int(num(spec.comboType ?? 2)),

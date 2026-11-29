@@ -1,59 +1,51 @@
-# 砚火 InkEmber
+# 砚
 
-**用对话起稿，在 Axure 里定稿。** 砚火让能运行本机命令的 AI 生成可编辑的 Axure RP 11 原型。你可以让 AI 写第一版，自己在 Axure 里调文字、挪按钮，再让 AI 接着改。想看效果时说一句「打开预览」；只要交付文件时，Axure 不必弹出来。
+**用对话起稿，在 Axure 里定稿。**
 
-[安装到 Windows](README-RP11.md) · [看示例源码](examples/night-pass.rp1) · [查看改稿请求](examples/night-pass-revision.json)
+把 AI 写的界面和交互编译成可编辑的 Axure `.rp`。面向 Windows 与 Axure RP 11，支持桌面 Web 和移动端原型。
 
-## 看一个真实产物：书店夜读入场券
+[快速开始](#快速开始) · [Windows 安装](README-RP11.md) · [工单台案例](examples/service-desk/README.md) · [MIT](LICENSE)
 
-> 给折页书店做一张手机入场券。票面写 A 排 07 座和开场时间；点「查看入场须知」能看到从哪个门进，再点「返回票面」能切回来。
+![栈务门店运维台：待分派、处理中和已完成工单计数，以及可筛选的工单列表](docs/images/service-desk-queue.png)
 
-<img src="docs/images/night-pass.png" width="268" alt="夜读入场券的编译预览：折页书店、A 排 07 座、查看入场须知和返回票面两个按钮。">
+## 示例：栈务 · 门店运维台
 
-这是用[这份 RP/1 源码](examples/night-pass.rp1)实际编译出的静态预览，不是用图片代替的整张原型。生成的 `.rp` 里，「夜读入场券」是文字，两个按钮各有点击动作，绿色票面是一个有「票面」「入场须知」两种状态的动态面板。你可以只改座位号，不必重画票，也不必改按钮的动作。
+> 静安寺店的收银机无法结算。调度员需要找到异常工单、指派负责人，并在恢复后结单。
 
-## 在自己电脑上跑一遍
+| 试一遍 | 观察结果 |
+| --- | --- |
+| 切到「待分派」，搜索 `WO-1048` | 状态与关键词组合筛选；没有匹配项时显示空状态。 |
+| 打开详情，选「陈伊」并确认分派 | 未选负责人时不能提交；分派后工单移入「处理中」。 |
+| 打开同一工单，确认完成 | 工单进入「已完成」，列表和顶部计数同步变化。 |
 
-先按 [Windows 安装说明](README-RP11.md) 准备 Node.js、Python、Axure RP 11 和一个本机保存的单页空白模板。然后在仓库根目录打开 PowerShell：
+[查看详情与分派截图](examples/service-desk/README.md) · [查看 RP/1 源码](examples/service-desk/workspace.rp1)
+
+截图来自真实 Axure RP 11 浏览器预览。列表是原生中继器，详情是动态面板，负责人是原生下拉框。可以在 Axure 里检查数据、改控件或接着加交互。示例使用虚构数据，不连接后台。
+
+## 快速开始
+
+先按 [Windows 安装说明](README-RP11.md) 配好 Python、Node.js、Axure RP 11 和本机空白模板。在仓库根目录运行：
 
 ```powershell
-# 第一版：生成可在 Axure 打开的文件，不启动预览
-.\bin\axure.cmd gen .\examples\night-pass.rp1 .\generated\night-pass\v01\pass.rp --version 11
+# 生成 .rp，不打开 Axure
+.\bin\axure.cmd gen .\examples\service-desk\workspace.rp1 .\generated\service-desk\v01\workspace.rp --version 11
 
-# 第二版：只把按钮从「查看入场须知」改成「到店前读一读」
-.\bin\axure.cmd revise .\examples\night-pass-revision.json
-
-# 要演示时再打开第二版
-.\bin\axure.cmd preview .\generated\night-pass\v02\pass.rp
+# 需要展示时才打开浏览器预览
+.\bin\axure.cmd preview .\generated\service-desk\v01\workspace.rp
 ```
 
-预览时点「到店前读一读」，票面会切为「从书店侧门入场」；点「返回票面」，座位号会重新出现。想对比两版，可以在 Axure 里分别打开 `v01` 和 `v02` 的文件。命令不会覆盖已有的 `.rp`，重跑同一示例请换新的输出位置，并同步改稿请求里的路径。
+[跑一次改稿](examples/service-desk/README.md#继续改稿) · [把砚交给其他 AI](README-RP11.md#5-接给其他-ai)
 
-## 把命令交给 AI
+## 三个命令
 
-砚火不是另一个聊天客户端，也不要求绑定某个模型。你继续用熟悉的 AI；它负责理解需求、读写 RP/1（描述页面和交互的文本），砚火负责把这些描述变成 Axure 文件。
-
-| 你怎么说 | AI 该做什么 |
+| 命令 | 什么时候用 |
 | --- | --- |
-| 「做一版，只要文件，不用打开。」 | 写好 `.rp1`，运行 `gen`，返回 `.rp` 的位置。 |
-| 「把票面按钮改成‘入场指引’，旧版留着。」 | 从上一版的源码和 `.rp` 出发，运行 `revise`，把结果写进新目录。 |
-| 「打开刚改好的那一版。」 | 对已有 `.rp` 运行 `preview`，不用重新生成。 |
+| `gen` | 将 RP/1 源码生成为原生 `.rp`。生成默认不弹窗。 |
+| `revise` | 在上一版基础上生成新稿，保留旧稿与相对路径引用的图片；遇到同项修改冲突时提示。 |
+| `preview` | 预览已有 `.rp`。脚本只管理自己启动的 Axure 窗口，不接管你手动打开的工程。 |
 
-第一次接入时，把 [Windows 使用说明](README-RP11.md) 和[示例](examples/night-pass.rp1)交给 AI 即可。AI 需要能在你的 Windows 电脑上执行命令；不需要 Computer Use 来模拟鼠标。纯云端对话可以帮你写源码，但无法直接打开你桌面上的 Axure。
-
-## 哪些东西还能改？
-
-- **在 Axure 里：** 示例中的文字、按钮和面板是独立元件，不是一张背景图。照片或作为图片导入的复杂插画则是图片元件：可以移动、缩放或替换，不能把图里的字当成文本框改。
-- **交回 AI 时：** 除了 `.rp`，请保留 `.rp1` 源码和生成在 `.rp` 旁的 `.baseline.json`。后者记录上次生成时的状态；如果你和 AI 都改了同一项而结果不同，改稿命令会报冲突，不会替你选一个覆盖掉。只交付给别人用 Axure 打开时，给 `.rp` 即可。
-- **换目录时：** 改稿用到的相对路径图片会随新源码保留。如果改稿结果里有 `sourceImages`，移动源码时把它指向的 `.images` 文件夹一起带走。绝对路径引用仍依赖原文件的位置。
-- **开预览时：** 同一文件默认复用工具打开的 Axure 窗口；换稿前先正常关闭上一个受管窗口。有保存提示就停下，让你决定。脚本不关闭你手动打开的 Axure 窗口，也不清理浏览器标签页。
-
-## 适用范围
-
-主流程面向 **Windows + Axure RP 11**。动态面板示例在 RP **11.0.0.4127** 上验证过打开、保存、重开和浏览器预览；表单和中继器做过生成及结构读回检查，不等于所有元件库、属性或交互都已逐项验收。RP 9 旧项目需要对应版本的模板和资源；Windows 自动预览只针对 RP 11。
-
-仓库只分发源码与公开示例，不附带 Axure、商业元件库或空白 `.rp`。想看工作原理，可以从 [Windows 命令入口](bin/axure-cli.mjs) 和[桌面预览脚本](tools/preview-windows.py)读起。
+任何能在本机执行命令的 AI 都可调用，不绑定模型，也不需要 Computer Use。支持范围与交付文件见[使用手册](README-RP11.md)。
 
 ## 来源与许可
 
-砚火的 Windows 命令入口、RP 11 适配、按需预览和跨目录改稿建立在 [LilZeeCN/zee-rp](https://github.com/LilZeeCN/zee-rp) 的工作之上。项目直接沿用其 RP/1 编译器和 Axure 原生文件读写代码，源码保留在 [`zee-rp/`](zee-rp/) 下。代码采用 [MIT 许可证](LICENSE)，保留上游版权声明；示例素材另见[素材出处](zee-rp/ATTRIBUTION.md)及所在目录的说明。本项目与 Axure 官方无隶属关系。
+砚沿用 [LilZeeCN/zee-rp](https://github.com/LilZeeCN/zee-rp) 的 RP/1 编译器和 Axure 文件读写代码；在此基础上提供 Windows 命令入口、RP 11 适配、按需预览和跨目录改稿。源码采用 [MIT](LICENSE)，保留[上游版权和素材署名](zee-rp/ATTRIBUTION.md)。本项目与 Axure 官方无隶属关系。

@@ -1,0 +1,181 @@
+# 栈务 / 东区门店运维。使用虚构数据；动作只存在于 Axure 原型会话。
+rp/1 target=11 name="栈务 · 门店运维台" domain=web theme=enterprise-light computed={"unassigned":{"type":"number","compute":{"op":"count","dataset":"tickets","scope":"dataset","where":"=item.status == '待分派'"}},"in_progress":{"type":"number","compute":{"op":"count","dataset":"tickets","scope":"dataset","where":"=item.status == '处理中'"}},"done":{"type":"number","compute":{"op":"count","dataset":"tickets","scope":"dataset","where":"=item.status == '已完成'"}},"visible_count":{"type":"number","compute":{"op":"count","dataset":"tickets","scope":"dataset","where":"=(var.queue_scope == '全部工单' || item.status == var.queue_scope) && (var.needle == '' || contains(lower(item.issue + ' ' + item.id + ' ' + item.store), lower(var.needle)))"}}}
+
+palette:
+  $brand = #175A4C
+  $brand-soft = #E7F2ED
+  $ink = #182720
+  $ink-2 = #54645C
+  $line = #DDE6DF
+  $bg = #F5F7F4
+  $surface = #FFFFFF
+  $rail = #142B25
+  $rail-light = #2B463D
+  $rail-text = #C6D7CE
+  $warm = #8C4E22
+  $blue = #305889
+
+model Ticket id=id issue=text store=text severity=text assignee=text status="enum(待分派,处理中,已完成)" due=text summary=text
+dataset tickets model=Ticket
+  - id=WO-1048 issue="自助收银机无法结算" store="静安寺店" severity="紧急" assignee="未分派" status="待分派" due="今天 11:30" summary="2 号自助收银机在扫码后提示交易失败。人工收银可正常使用，门店已暂停该通道。"
+  - id=WO-1047 issue="冷柜温度持续偏高" store="徐家汇店" severity="紧急" assignee="许宁" status="处理中" due="今天 12:00" summary="三号冷柜连续二十分钟超出温控阈值，商品已转移至备用设备。"
+  - id=WO-1046 issue="后仓无线网络间歇断连" store="五角场店" severity="高" assignee="未分派" status="待分派" due="今天 15:00" summary="后仓盘点终端在货架 B 区网络不稳定，请检查接入点供电与覆盖范围。"
+  - id=WO-1045 issue="门店广播无声音" store="中山公园店" severity="常规" assignee="周予" status="处理中" due="今天 17:00" summary="功放电源灯正常但前场无广播，请核查线路与分区开关。"
+  - id=WO-1044 issue="电子价签同步失败" store="静安寺店" severity="高" assignee="陈伊" status="处理中" due="明天 10:00" summary="食品区部分价签未更新促销价，需核查网关与批量下发记录。"
+  - id=WO-1043 issue="门禁设备低电量告警" store="漕河泾店" severity="常规" assignee="未分派" status="待分派" due="明天 12:00" summary="后门门禁连续两次报低电量，门店可配合停用十分钟更换电池。"
+  - id=WO-1042 issue="客流传感器离线" store="徐家汇店" severity="常规" assignee="许宁" status="已完成" due="昨天 16:40" summary="重启并复位网络后，入口客流计数恢复。"
+  - id=WO-1041 issue="标签机卡纸" store="五角场店" severity="常规" assignee="周予" status="已完成" due="昨天 11:10" summary="已更换磨损滚轴，门店确认能正常连续打印。"
+
+var $queue_scope = "全部工单"
+var $needle = ""
+var $current_id = "WO-1048"
+var $current_issue = "自助收银机无法结算"
+var $current_store = "静安寺店"
+var $current_severity = "紧急"
+var $current_assignee = "未分派"
+var $current_status = "待分派"
+var $current_due = "今天 11:30"
+var $current_summary = "2 号自助收银机在扫码后提示交易失败。人工收银可正常使用，门店已暂停该通道。"
+var $feedback = ""
+
+page #desk [1360x812] name="工单队列"
+  box #workspace [1360x812] layout=stack fill=$bg
+    box #side [208x812] layout=stack x=0 y=0 fill=$rail
+      badge #logo [34x34] "栈" x=18 y=21 fill="#C8E9D4" color=$rail radius=8 fontSize=16 fontWeight=700
+      label #product [118x25] "栈务" x=62 y=19 color=$surface fontSize=18 fontWeight=700
+      label #product_sub [120x18] "FIELD DESK" x=62 y=44 color=$rail-text fontSize=10 fontWeight=600
+      box #rail_rule [172x1] x=18 y=82 fill=$rail-light
+      label #rail_section [168x20] "运维协作" x=24 y=109 color=$rail-text fontSize=12
+      button #all [172x36] "全部工单" x=18 y=143 align=left fontSize=14 fill=$rail stroke=$rail color=$surface radius=6 selected=true styles={"selected":{"fill":"#2B463D","stroke":"#2B463D"},"hover":{"fill":"#2B463D"}}
+        +onClick [{"set":{"$queue_scope":"全部工单"}},{"type":"set-selected","target":"all","selected":true},{"type":"set-selected","target":"pending","selected":false},{"type":"set-selected","target":"active","selected":false},{"type":"set-selected","target":"finished","selected":false},{"type":"data-filter","target":"queue","name":"workspace","where":"=var.needle == '' || contains(lower(item.issue + ' ' + item.id + ' ' + item.store), lower(var.needle))"}]
+      button #pending [172x36] "待分派" x=18 y=187 align=left fontSize=14 fill=$rail stroke=$rail color=$surface radius=6 styles={"selected":{"fill":"#2B463D","stroke":"#2B463D"},"hover":{"fill":"#2B463D"}}
+        +onClick [{"set":{"$queue_scope":"待分派"}},{"type":"set-selected","target":"all","selected":false},{"type":"set-selected","target":"pending","selected":true},{"type":"set-selected","target":"active","selected":false},{"type":"set-selected","target":"finished","selected":false},{"type":"data-filter","target":"queue","name":"workspace","where":"=item.status == '待分派' && (var.needle == '' || contains(lower(item.issue + ' ' + item.id + ' ' + item.store), lower(var.needle)))"}]
+      button #active [172x36] "处理中" x=18 y=231 align=left fontSize=14 fill=$rail stroke=$rail color=$surface radius=6 styles={"selected":{"fill":"#2B463D","stroke":"#2B463D"},"hover":{"fill":"#2B463D"}}
+        +onClick [{"set":{"$queue_scope":"处理中"}},{"type":"set-selected","target":"all","selected":false},{"type":"set-selected","target":"pending","selected":false},{"type":"set-selected","target":"active","selected":true},{"type":"set-selected","target":"finished","selected":false},{"type":"data-filter","target":"queue","name":"workspace","where":"=item.status == '处理中' && (var.needle == '' || contains(lower(item.issue + ' ' + item.id + ' ' + item.store), lower(var.needle)))"}]
+      button #finished [172x36] "已完成" x=18 y=275 align=left fontSize=14 fill=$rail stroke=$rail color=$surface radius=6 styles={"selected":{"fill":"#2B463D","stroke":"#2B463D"},"hover":{"fill":"#2B463D"}}
+        +onClick [{"set":{"$queue_scope":"已完成"}},{"type":"set-selected","target":"all","selected":false},{"type":"set-selected","target":"pending","selected":false},{"type":"set-selected","target":"active","selected":false},{"type":"set-selected","target":"finished","selected":true},{"type":"data-filter","target":"queue","name":"workspace","where":"=item.status == '已完成' && (var.needle == '' || contains(lower(item.issue + ' ' + item.id + ' ' + item.store), lower(var.needle)))"}]
+      label #shift_label [150x20] "当前工作区" x=24 y=688 color=$rail-text fontSize=12
+      box #person_rule [172x1] x=18 y=727 fill=$rail-light
+      badge #team_mark [32x32] "东" x=20 y=750 fill=$rail-light color=$surface radius=16 fontSize=14
+      label #team [126x20] "华东运维组" x=63 y=746 color=$surface fontSize=14 fontWeight=600
+      label #team_role [126x18] "调度员工作区" x=63 y=768 color=$rail-text fontSize=11
+
+    box #topbar [1152x56] layout=stack x=208 y=0 fill=$surface
+      box #topbar_rule [1152x1] x=0 y=55 fill=$line
+      label #breadcrumbs [460x24] "门店运维   /   工单管理" x=28 y=16 fontSize=13 color=$ink-2
+      label #service_area [220x24] "服务区域：上海" x=904 y=16 align=right color=$ink-2 fontSize=12
+    label #heading [610x37] "工单队列" x=236 y=78 fontSize=30 fontWeight=700
+    label #subheading [610x22] "跟进门店异常、分派人员，确认处理结果。" x=236 y=120 fontSize=13 color=$ink-2
+    label #feedback [461x24] "=var.feedback" x=864 y=119 fontSize=13 align=right color=$brand
+
+    box #summary [1096x84] layout=stack x=236 y=157 fill=$surface stroke=$line radius=8
+      box #metric_line_1 [1x47] x=357 y=18 fill=$line
+      box #metric_line_2 [1x47] x=725 y=18 fill=$line
+      label #waiting_label [260x19] "待分派" x=20 y=12 fontSize=12 color=$ink-2
+      label #waiting_count [90x31] "=text(var.unassigned)" x=20 y=38 fontSize=26 fontWeight=700 color=$warm
+      label #waiting_note [204x23] "等待指派负责人" x=125 y=44 fontSize=12 color=$ink-2
+      label #working_label [260x19] "处理中" x=382 y=12 fontSize=12 color=$ink-2
+      label #working_count [90x31] "=text(var.in_progress)" x=382 y=38 fontSize=26 fontWeight=700 color=$blue
+      label #working_note [192x23] "已进入处理流程" x=483 y=44 fontSize=12 color=$ink-2
+      label #done_label [260x19] "已完成" x=750 y=12 fontSize=12 color=$ink-2
+      label #done_count [90x31] "=text(var.done)" x=750 y=38 fontSize=26 fontWeight=700 color=$brand
+      label #done_note [196x23] "本队列已结束" x=850 y=44 fontSize=12 color=$ink-2
+
+    box #table_surface [1096x522] x=236 y=259 fill=$surface stroke=$line radius=8
+    label #table_title [360x28] "=var.queue_scope" x=254 y=275 fontSize=17 fontWeight=700
+    input #keyword [272x34] x=861 y=272 value="" placeholder="搜索编号、标题或门店" textPaddingX=10 fill=$surface stroke=$line radius=6 fontSize=13 styles={"focused":{"stroke":"#175A4C"}}
+    button #search [70x34] "搜索" x=1141 y=272 fill=$brand stroke=$brand color=$surface radius=6 fontSize=13
+      +onClick [{"set":{"$needle":"=@keyword"}},{"type":"data-filter","target":"queue","name":"workspace","where":"=(var.queue_scope == '全部工单' || item.status == var.queue_scope) && (var.needle == '' || contains(lower(item.issue + ' ' + item.id + ' ' + item.store), lower(var.needle)))"}]
+    button #reset [84x34] "清除搜索" x=1220 y=272 fill=$surface stroke=$line color=$ink-2 radius=6 fontSize=12
+      +onClick [{"set":{"$needle":"","@keyword":""}},{"type":"data-filter","target":"queue","name":"workspace","where":"=var.queue_scope == '全部工单' || item.status == var.queue_scope"}]
+    box #table_header [1094x38] layout=stack x=237 y=319 fill="#EEF3EE"
+      label #col_id [102x30] "工单编号" x=17 y=4 fontSize=12 color=$ink-2
+      label #col_issue [242x30] "异常标题" x=125 y=4 fontSize=12 color=$ink-2
+      label #col_store [126x30] "所属门店" x=391 y=4 fontSize=12 color=$ink-2
+      label #col_severity [76x30] "优先级" x=531 y=4 fontSize=12 color=$ink-2
+      label #col_assignee [110x30] "负责人" x=624 y=4 fontSize=12 color=$ink-2
+      label #col_status [102x30] "状态" x=750 y=4 fontSize=12 color=$ink-2
+      label #col_due [116x30] "响应期限" x=861 y=4 fontSize=12 color=$ink-2
+      label #col_action [72x30] "操作" x=996 y=4 fontSize=12 color=$ink-2
+    repeater #queue [1060x384] x=254 y=357 dataset=tickets key=id rowHeight=46 rowGap=0
+      :template
+        box #ticket_row [1060x46] layout=stack
+          box #rule [1060x1] x=0 y=45 fill=$line
+          label #row_id [100x36] "=item.id" x=0 y=5 fontSize=12 color=$ink-2
+          label #row_issue [252x36] "=item.issue" x=108 y=5 fontSize=14 fontWeight=600
+          label #row_store [126x36] "=item.store" x=374 y=5 fontSize=13
+          label #row_severity [80x36] "=item.severity" x=514 y=5 fontSize=13 color=$ink-2
+          label #row_assignee [112x36] "=item.assignee" x=607 y=5 fontSize=13
+          badge #row_status [68x24] "=item.status" x=733 y=11 fill=$brand-soft color=$brand radius=4 fontSize=12
+          label #row_due [116x36] "=item.due" x=844 y=5 fontSize=12 color=$ink-2
+          button #row_open [70x28] "查看详情" x=971 y=9 align=left fill=$surface stroke=$surface color=$brand radius=4 fontSize=12 styles={"hover":{"fill":"#E7F2ED"}}
+            +onClick [{"set":{"$current_id":"=item.id","$current_issue":"=item.issue","$current_store":"=item.store","$current_severity":"=item.severity","$current_assignee":"=item.assignee","$current_status":"=item.status","$current_due":"=item.due","$current_summary":"=item.summary"}},{"type":"set-panel-state","target":"drawer","state":"detail"},{"type":"show","target":"drawer"}]
+    label #empty_title [712x29] "没有匹配的工单" x=428 y=476 align=center fontSize=17 fontWeight=600 when="=var.visible_count == 0"
+    label #empty_note [712x24] "换一个关键词，或在左侧切换工单状态。" x=428 y=515 align=center fontSize=13 color=$ink-2 when="=var.visible_count == 0"
+    label #match_count [430x23] "='共 ' + text(var.visible_count) + ' 条工单'" x=254 y=748 fontSize=12 color=$ink-2
+
+    dynamic-panel #drawer [456x812] x=904 y=0 hidden=true z=100
+      :state detail
+        box #detail_body [456x812] layout=stack fill=$surface
+          box #detail_edge [1x812] x=0 y=0 fill=$line
+          label #detail_ref [320x20] "='工单详情   /   ' + var.current_id" x=26 y=24 fontSize=13 color=$ink-2
+          button #close_detail [34x34] "×" x=396 y=15 fill=$surface stroke=$line color=$ink radius=6 fontSize=18
+            +onClick [{"type":"hide","target":"drawer"}]
+          label #detail_title [398x36] "=var.current_issue" x=26 y=69 fontSize=24 fontWeight=700
+          badge #detail_status [78x26] "=var.current_status" x=26 y=117 fill=$brand-soft color=$brand radius=4 fontSize=12
+          box #detail_rule [404x1] x=26 y=165 fill=$line
+          label #detail_meta [404x27] "基本信息" x=26 y=189 fontSize=15 fontWeight=700
+          label #store_key [160x23] "所属门店" x=26 y=238 color=$ink-2 fontSize=12
+          label #store_value [160x27] "=var.current_store" x=26 y=264 fontSize=15
+          label #level_key [185x23] "优先级" x=235 y=238 color=$ink-2 fontSize=12
+          label #level_value [185x27] "=var.current_severity" x=235 y=264 fontSize=15
+          label #assignee_key [160x23] "负责人" x=26 y=311 color=$ink-2 fontSize=12
+          label #assignee_value [160x27] "=var.current_assignee" x=26 y=337 fontSize=15
+          label #due_key [185x23] "响应期限" x=235 y=311 color=$ink-2 fontSize=12
+          label #due_value [185x27] "=var.current_due" x=235 y=337 fontSize=15
+          box #report_block [404x148] layout=stack x=26 y=399 fill=$bg stroke=$line radius=8
+            label #report_heading [360x25] "门店上报" x=16 y=14 fontSize=14 fontWeight=700
+            paragraph #report_detail [365x77] "=var.current_summary" x=16 y=48 fontSize=14 lineHeight=25 color=$ink-2
+          box #detail_footer_rule [456x1] x=0 y=727 fill=$line
+          button #assign [124x38] "分派工单" x=306 y=751 fill=$brand stroke=$brand color=$surface radius=6 when="=var.current_status == '待分派'"
+            +onClick [{"type":"set-option","target":"drawer/assign/picker","value":"请选择负责人"},{"type":"set-text","target":"drawer/assign/assign_error","text":""},{"type":"set-panel-state","target":"drawer","state":"assign"}]
+          button #complete [124x38] "标记完成" x=306 y=751 fill=$brand stroke=$brand color=$surface radius=6 when="=var.current_status == '处理中'"
+            +onClick [{"type":"set-panel-state","target":"drawer","state":"confirm"}]
+          button #back_queue [105x38] "返回队列" x=26 y=751 fill=$surface stroke=$line color=$ink radius=6
+            +onClick [{"type":"hide","target":"drawer"}]
+      :state assign
+        box #assign_body [456x812] layout=stack fill=$surface
+          box #assign_edge [1x812] x=0 y=0 fill=$line
+          label #assign_ref [330x20] "='工单详情   /   ' + var.current_id" x=26 y=24 fontSize=13 color=$ink-2
+          button #close_assign [34x34] "×" x=396 y=15 fill=$surface stroke=$line color=$ink radius=6 fontSize=18
+            +onClick [{"type":"hide","target":"drawer"}]
+          label #assign_title [400x36] "分派工单" x=26 y=69 fontSize=24 fontWeight=700
+          label #assign_issue [400x26] "=var.current_issue" x=26 y=118 fontSize=14 color=$ink-2
+          box #assign_rule [404x1] x=26 y=165 fill=$line
+          label #assign_label [408x24] "负责人（必选）" x=26 y=193 fontSize=14 fontWeight=700
+          combobox #picker [404x42] x=26 y=230 options=["请选择负责人","陈伊","周予","许宁"] selectedIndex=0 fontSize=14
+            +onChange [{"type":"set-text","target":"assign_error","text":""}]
+          label #assign_error [404x25] "" x=26 y=281 color="#AF3729" fontSize=13
+          box #assignment_context [404x106] layout=stack x=26 y=329 fill=$bg stroke=$line radius=8
+            label #assignment_due_key [340x22] "响应期限" x=16 y=15 color=$ink-2 fontSize=12
+            label #assignment_due [340x34] "=var.current_due + '  ·  ' + var.current_store" x=16 y=43 fontSize=16 fontWeight=600
+          box #assign_footer_rule [456x1] x=0 y=727 fill=$line
+          button #cancel [98x38] "取消" x=196 y=751 fill=$surface stroke=$line color=$ink radius=6
+            +onClick [{"type":"set-panel-state","target":"drawer","state":"detail"}]
+          button #save [124x38] "确认分派" x=306 y=751 fill=$brand stroke=$brand color=$surface radius=6
+            +onClick {"cases":[{"when":"=@picker == '请选择负责人'","actions":[{"type":"set-text","target":"assign_error","text":"请选择一位负责人后再提交。"}]},{"else":true,"actions":[{"set":{"$current_assignee":"=@picker","$current_status":"处理中","$feedback":"='已分派 ' + var.current_id + ' 给 ' + @picker"}},{"type":"data-update","target":"queue","where":"=item.id == var.current_id","set":{"assignee":"=var.current_assignee","status":"处理中"}},{"type":"set-panel-state","target":"drawer","state":"detail"}]}]}
+      :state confirm
+        box #confirm_body [456x812] layout=stack fill=$surface
+          box #confirm_edge [1x812] x=0 y=0 fill=$line
+          label #confirm_ref [320x20] "='工单详情   /   ' + var.current_id" x=26 y=24 fontSize=13 color=$ink-2
+          button #close_confirm [34x34] "×" x=396 y=15 fill=$surface stroke=$line color=$ink radius=6 fontSize=18
+            +onClick [{"type":"hide","target":"drawer"}]
+          label #confirm_title [400x36] "确认完成" x=26 y=69 fontSize=24 fontWeight=700
+          label #confirm_issue [400x26] "=var.current_issue" x=26 y=118 fontSize=14 color=$ink-2
+          box #confirm_rule [404x1] x=26 y=165 fill=$line
+          paragraph #confirm_note [396x76] "确认门店已恢复正常后，将此工单移入「已完成」队列。" x=26 y=190 fontSize=15 lineHeight=25 color=$ink-2
+          box #confirm_footer_rule [456x1] x=0 y=727 fill=$line
+          button #cancel_complete [98x38] "取消" x=196 y=751 fill=$surface stroke=$line color=$ink radius=6
+            +onClick [{"type":"set-panel-state","target":"drawer","state":"detail"}]
+          button #commit_complete [124x38] "确认完成" x=306 y=751 fill=$brand stroke=$brand color=$surface radius=6
+            +onClick [{"set":{"$current_status":"已完成","$feedback":"='已完成 ' + var.current_id"}},{"type":"data-update","target":"queue","where":"=item.id == var.current_id","set":{"status":"已完成"}},{"type":"set-panel-state","target":"drawer","state":"detail"}]

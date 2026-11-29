@@ -12,6 +12,7 @@ import { callCommandTool } from '../scripts/mcp-tools.mjs';
 
 const script = fileURLToPath(new URL('../scripts/proto.mjs', import.meta.url));
 const spec = fileURLToPath(new URL('../examples/authoring/rp11-panel.rp1', import.meta.url));
+const filterSpec = fileURLToPath(new URL('../examples/rp-language/benchmark_4_conditional_kanban.rp1', import.meta.url));
 
 test('RP/1 target=11 generates a native two-state panel and actions', {
   skip: process.env.AXURE_BLANK_TEMPLATE_RP11 ? false : 'Set AXURE_BLANK_TEMPLATE_RP11 to a single-page RP 11 blank file',
@@ -42,6 +43,30 @@ test('RP/1 target=11 generates a native two-state panel and actions', {
     }
   }
   assert.ok(layers > 0);
+});
+
+test('RP 11 expression filters serialize their rule in Filter', {
+  skip: process.env.AXURE_BLANK_TEMPLATE_RP11 ? false : 'Set AXURE_BLANK_TEMPLATE_RP11 to a single-page RP 11 blank file',
+}, (t) => {
+  const work = mkdtempSync(join(tmpdir(), 'zee-rp11-filter-'));
+  t.after(() => rmSync(work, { recursive: true, force: true }));
+  const output = join(work, 'filter.rp');
+  const result = spawnSync(process.execPath, [script, 'generate', '--spec', filterSpec, '--version', '11', '--out-dir', work, '--out-rp', output],
+    { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+  assert.equal(result.status, 0, result.stderr || result.stdout || result.error?.message);
+  const rules = [];
+  for (const record of readRecords(readFileSync(output)).filter(r => r.className === 'Axure:Page')) {
+    const { objects } = parsePayload(record);
+    for (const object of objects.values()) {
+      if (object.className !== 'Axure:AddFilterToRepeaterInfo') continue;
+      const expression = objects.get(field(object.body, 'Filter').value);
+      rules.push(field(expression.body, 'value')?.text);
+      assert.equal(field(object.body, 'UseCondition')?.value, false);
+    }
+  }
+  assert.ok(rules.length > 0);
+  assert.ok(rules.every(rule => /^\[\[.+\]\]$/.test(rule)), JSON.stringify(rules));
+  assert.ok(rules.some(rule => rule.includes('TargetItem.status')));
 });
 
 const resultOf = (name, args) => {
