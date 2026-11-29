@@ -1,14 +1,15 @@
 # 砚InkEmber
 
-**AI驱动Axure画原型图**
-
-## 交给 AI
+<details>
+<summary><strong>一句话让 AI 生成可编辑的 Axure 原型</strong> · 展开看示例</summary>
 
 | 你可以这样说 | AI 怎么做 |
 | --- | --- |
 | 「做个会议室预约原型：选日期和时段，提交前校验。」 | 写 `.rp1`，用 `gen` 生成 `.rp`，默认不开预览。 |
 | 「保留上一版，首页改成左右分栏，改完打开预览。」 | 用 `revise` 生成新版，再调用 `preview`。 |
 | 「打开刚才那版，不要重新生成。」 | 对现有 `.rp` 调用 `preview`。 |
+
+</details>
 
 ## 效果展示
 
