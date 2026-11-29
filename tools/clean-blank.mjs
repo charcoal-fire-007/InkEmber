@@ -2,9 +2,9 @@
 // orphan sitemap nodes from the DesignDocument record (no GUI, no Axure process).
 // Usage: node tools/clean-blank.mjs <in.rp> <out.rp> [keepPageName]
 import { readFileSync, writeFileSync, copyFileSync } from 'node:fs';
-import { readRecords, encodeRecord, replaceRecord } from '../zee-rp/scripts/rp-records.mjs';
-import { parsePayload, encodePayload, field } from '../zee-rp/scripts/parse-payload.mjs';
-import { readRp } from '../zee-rp/scripts/rp-read.mjs';
+import { readRecords, encodeRecord, replaceRecord } from '../engine/scripts/rp-records.mjs';
+import { parsePayload, encodePayload, field } from '../engine/scripts/parse-payload.mjs';
+import { readRp } from '../engine/scripts/rp-read.mjs';
 
 const [,, inPath, outPath, keepName = 'Page 1'] = process.argv;
 const file = readFileSync(inPath);

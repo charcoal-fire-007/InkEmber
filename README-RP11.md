@@ -18,7 +18,7 @@ cd InkEmber
 ```powershell
 python -m venv .venv
 $env:AXURE_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
-& $env:AXURE_PYTHON -m pip install -r .\zee-rp\requirements.txt
+& $env:AXURE_PYTHON -m pip install -r .\requirements.txt
 ```
 
 在新 PowerShell 会话里重新设置 `AXURE_PYTHON`。如果已经把依赖装在 PATH 上的 `python.exe` 环境里，也可以不设置它。若 `python` 打开 Microsoft Store，请先安装 Python 并把它加到 PATH，或指定真实的 `python.exe` 完整路径。CLI 不需要 `npm install`。
@@ -67,7 +67,7 @@ $env:AXURE_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 
 ## 5. 接给其他 AI
 
-把本仓库和这份使用说明交给一个**能执行本机 Windows 命令**的 AI 即可。写原型源码时，可参考 [RP/1 语法](zee-rp/references/rp-language.md)与[示例](zee-rp/examples/authoring/)。比如说「生成一版，不用打开」，AI 调用 `gen`；说「标题改成‘预约挂号’，改完打开看看」，AI 调用 `revise` 后再调用 `preview`。不需要 Computer Use，也没有每次都打开预览的钩子。只能在云端执行命令的 AI 可以写源码，但无法直接操作你电脑上的 Axure。
+把本仓库和这份使用说明交给一个**能执行本机 Windows 命令**的 AI 即可。写原型源码时，可参考 [RP/1 语法](engine/references/rp-language.md)和[示例](examples/)。比如说「生成一版，不用打开」，AI 调用 `gen`；说「标题改成‘预约挂号’，改完打开看看」，AI 调用 `revise` 后再调用 `preview`。不需要 Computer Use，也没有每次都打开预览的钩子。只能在云端执行命令的 AI 可以写源码，但无法直接操作你电脑上的 Axure。
 
 可以直接这样交代 AI：「先读仓库首页和 Windows 使用说明。每次改稿都保留上一版，告诉我新 `.rp` 和源码在哪里。只有我说要看时才打开预览。」
 
@@ -83,7 +83,7 @@ $env:AXURE_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 
 ## 7. 支持范围与交付
 
-- 桌面 Web 示例在 Axure RP 11 上实测了关键词筛选、重复行、详情面板、下拉必填、分派和结单；这不代表所有库元件、属性和交互都通过验收。移动端入门可从[动态面板示例](zee-rp/examples/authoring/rp11-panel.rp1)开始。
+- 桌面 Web 示例在 Axure RP 11 上实测了关键词筛选、重复行、详情面板、下拉必填、分派和结单；这不代表所有库元件、属性和交互都通过验收。移动端入门可从[动态面板示例](examples/mobile-panel.rp1)开始。
 - 文字、按钮、面板等以独立元件导出；照片或导入的插画仍是图片元件，可替换，但里面的字不会自动成为独立文本。
 - `.rp` 可单独在 Axure 打开。后续还要运行 `revise` 时，保留 `.rp1` 和对应的 `.rp.baseline.json`；源码依赖相对路径图片时一同保留素材目录。
 - 源码仓库不附带 Axure、安装资源或他人的项目文件。RP 9 需要对应版本的模板及资源；Windows 自动预览只支持 RP 11。

@@ -1,0 +1,11 @@
+# 第三方代码与素材
+
+以下内容来自 [LilZeeCN/zee-rp](https://github.com/LilZeeCN/zee-rp)，保留上游贡献者的版权声明和 [MIT 许可](LICENSE)。砚不附带上游的 Studio 画布、服务端、MCP 服务或旧的剪贴板粘贴后端。
+
+| 位置 | 保留内容 |
+| --- | --- |
+| `engine/` | RP/1 编译、布局渲染、原生 `.rp` 文件读写和三方合并代码，以及对应的语法文档。部分实现已为 Windows CLI、RP 11 和改稿流程调整。 |
+| `engine/assets/mobile-primitives/` | 上游用几何绘图命令生成的手机外框与图标。无厂商图片或字体；设备名只是兼容别名。 |
+| `examples/mobile-panel.rp1`、`tests/` | 动态面板例子、少量测试素材和浏览器验收用的 CDP 客户端；CDP 客户端不参与生成与改稿。 |
+
+FORMA Audio 商品照片不适用源码的 MIT 许可，详情见[示例素材署名](examples/forma-audio/README.md#参考和图片许可)。

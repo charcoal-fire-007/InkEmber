@@ -1,8 +1,6 @@
 # 砚
 
-**用对话起稿，在 Axure 里定稿。**
-
-把 AI 写的界面和交互编译成可编辑的 Axure `.rp`。面向 Windows 与 Axure RP 11，支持桌面 Web 和移动端原型。
+**AI驱动Axure画原型图**
 
 [快速开始](#快速开始) · [Windows 安装](README-RP11.md) · [高保真案例](examples/forma-audio/README.md) · [MIT](LICENSE)
 
@@ -46,6 +44,8 @@
 
 任何能在本机执行命令的 AI 都可调用，不绑定模型，也不需要 Computer Use。支持范围与交付文件见[使用手册](README-RP11.md)。
 
+砚不自带设计画布。CLI 把源码交给 `engine/`，直接写出可在 Axure 中编辑的 `.rp`；只有显式请求预览时，才由 Windows 脚本打开 Axure。
+
 ## 来源与许可
 
-砚沿用 [LilZeeCN/zee-rp](https://github.com/LilZeeCN/zee-rp) 的 RP/1 编译器和 Axure 文件读写代码；在此基础上提供 Windows 命令入口、RP 11 适配、按需预览和跨目录改稿。源码采用 [MIT](LICENSE)，保留[上游版权和素材署名](zee-rp/ATTRIBUTION.md)。本项目与 Axure 官方无隶属关系。
+`engine/` 保留了 [LilZeeCN/zee-rp](https://github.com/LilZeeCN/zee-rp) 中用于 RP/1 编译和 Axure 文件读写的代码。源码采用 [MIT](LICENSE)，上游代码与素材见[第三方署名](THIRD-PARTY.md)。本项目与 Axure 官方无隶属关系。

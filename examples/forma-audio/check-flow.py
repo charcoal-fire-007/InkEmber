@@ -3,7 +3,8 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
-ENGINE = HERE.parents[1] / 'zee-rp'
+ROOT = HERE.parents[1]
+ENGINE = ROOT / 'engine'
 sys.path.insert(0, str(ENGINE / 'scripts'))
 from rp_language import ReferenceRuntime, compile_language
 from rp_dsl import dsl_to_spec
@@ -71,7 +72,7 @@ def check_shop():
 
 
 def check_rows():
-    rt = runtime(ENGINE / 'examples/authoring/rp11-row-visibility.rp1')
+    rt = runtime(ROOT / 'tests/fixtures/rp11-row-visibility.rp1')
     def rows(expected):
         snap = rt.snapshot()
         dataset = snap['repeaters'][widget(rt, 'queue')]

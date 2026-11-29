@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { launchChrome } from '../../zee-rp/studio/cdp.mjs';
+import { launchChrome } from '../../tests/support/chrome-cdp.mjs';
 
 const [kind, preview, screenshots] = process.argv.slice(2);
 if (!['product', 'repeater'].includes(kind) || !preview) {

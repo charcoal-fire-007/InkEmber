@@ -27,8 +27,8 @@
 ```
 
 - `python .\examples\forma-audio\check-flow.py` 检查规格、缺货、加减、限购、空袋，以及中继器过滤和数据变更。它使用 RP/1 参考模型，不替代 Axure 浏览器验证。
-- `npm --prefix .\zee-rp run test:rp11-native` 使用本机 RP 11 模板检查 `.rp` 原生记录。中继器生成测试同时断言普通页面按钮仍保留淡入淡出。
-- 用 Axure 预览成功后，把 CLI 返回的本机 URL 传给 `node .\examples\forma-audio\check-preview.mjs product <URL>`。中继器浏览器测试使用 `repeater` 模式，预览 [最小复现源码](../../zee-rp/examples/authoring/rp11-row-visibility.rp1) 生成的文件。可在最后追加一个截图目录。Windows 下用 `CHROME_BIN` 指定 Chrome 可执行文件。
+- 设置 `AXURE_BLANK_TEMPLATE_RP11` 后运行 `node --test .\tests\rp11-native.test.mjs`，用本机模板检查 `.rp` 原生记录。中继器生成测试同时断言普通页面按钮仍保留淡入淡出。
+- 用 Axure 预览成功后，把 CLI 返回的本机 URL 传给 `node .\examples\forma-audio\check-preview.mjs product <URL>`。中继器浏览器测试使用 `repeater` 模式，预览 [最小复现源码](../../tests/fixtures/rp11-row-visibility.rp1) 生成的文件。可在最后追加一个截图目录。Windows 下用 `CHROME_BIN` 指定 Chrome 可执行文件。
 
 老的 `.rp` 不会被直接改写；从 RP/1 重新生成后才会得到中继器显隐修复。它只取消生成器为行状态自动加的动画，不改变页面按钮本来就在用的过渡。
 

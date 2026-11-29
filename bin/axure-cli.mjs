@@ -5,11 +5,11 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, resolve } from 'node:path';
-import { resolveAppPath } from '../zee-rp/scripts/version.mjs';
-import { pythonExecutable } from '../zee-rp/scripts/python-runtime.mjs';
+import { resolveAppPath } from '../engine/scripts/version.mjs';
+import { pythonExecutable } from '../engine/scripts/python-runtime.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
-const Z = join(ROOT, 'zee-rp');
+const ENGINE = join(ROOT, 'engine');
 const [cmd, ...rest] = process.argv.slice(2);
 
 function runNode(script, args) {
@@ -48,7 +48,7 @@ switch (cmd) {
         version = flags[++i];
       } else need(false, `unknown gen option: ${flags[i]}`);
     }
-    const script = join(Z, 'scripts', 'proto.mjs');
+    const script = join(ENGINE, 'scripts', 'proto.mjs');
     if (!preview) runNode(script, [...args, ...(version ? ['--version', version] : [])]);
     need(process.platform === 'win32' && version !== '9', 'axure gen <spec.rp1> <out.rp> --preview [--version 11] (Windows only)');
     const built = spawnSync(process.execPath, [script, ...args, '--version', '11'],
@@ -81,15 +81,14 @@ switch (cmd) {
   }
   case 'revise': {
     need(rest.length === 1, 'axure revise <request.json>');
-    const { assertNotProtected } = await import('../zee-rp/scripts/engine.mjs');
     let result;
     try {
+      const { assertNotProtected } = await import('../engine/scripts/engine.mjs');
       const requestFile = resolve(rest[0]);
       assertNotProtected(requestFile);
       const request = JSON.parse(readFileSync(requestFile, 'utf8').replace(/^\uFEFF/, ''));
-      const { callCommandTool } = await import('../zee-rp/scripts/mcp-tools.mjs');
-      const response = callCommandTool('revise_prototype', request);
-      result = response.structuredContent ?? JSON.parse(response.content[0].text);
+      const { revisePrototype } = await import('../engine/scripts/revise.mjs');
+      result = revisePrototype(request);
     } catch (error) {
       result = { status: 'error', code: error.code ?? 'E_REVISE_REQUEST', message: error.message };
     }
@@ -100,12 +99,12 @@ switch (cmd) {
   case 'compile': {
     const [spec, outdir] = rest;
     need(spec && outdir, 'axure compile <spec.rp1> <out-dir>');
-    runNode(join(Z, 'scripts', 'proto.mjs'), ['generate', '--compile-only', '--spec', spec, '--out-dir', outdir, '--backend', 'native']);
+    runNode(join(ENGINE, 'scripts', 'proto.mjs'), ['generate', '--compile-only', '--spec', spec, '--out-dir', outdir, '--backend', 'native']);
     break;
   }
   case 'read':
     need(rest[0], 'axure read <file.rp> [--json]');
-    runNode(join(Z, 'scripts', 'rp-read.mjs'), rest);
+    runNode(join(ENGINE, 'scripts', 'rp-read.mjs'), rest);
     break;
   case 'blank':
     need(rest[0] && rest[1], 'axure blank <in.rp> <out.rp> [keepPageName]');
@@ -113,7 +112,7 @@ switch (cmd) {
     break;
   case 'rp1':
     need(rest[0], 'axure rp1 <check|inspect|simulate|decompile|...> ...');
-    runPy([join(Z, 'scripts', 'rp_language_cli.py'), ...rest]);
+    runPy([join(ENGINE, 'scripts', 'rp_language_cli.py'), ...rest]);
     break;
   case undefined: case 'help': case '--help': case '-h':
     console.log('axure — Axure 原型 CLI（默认离线生成；Windows 可选自动预览）\n');
@@ -126,8 +125,8 @@ switch (cmd) {
     console.log('  axure blank <in.rp> <out.rp> [pageName]    无 GUI 修复单页空白模板');
     console.log('  axure rp1 <subcommand> ...                 RP/1 语言工具');
     console.log('  axure <structural-command> ...             结构级改稿（下表）\n');
-    runNode(join(Z, 'bin', 'axure.mjs'), ['--help']);
+    runNode(join(ENGINE, 'bin', 'structural.mjs'), ['--help']);
     break;
   default:
-    runNode(join(Z, 'bin', 'axure.mjs'), [cmd, ...rest]);
+    runNode(join(ENGINE, 'bin', 'structural.mjs'), [cmd, ...rest]);
 }
