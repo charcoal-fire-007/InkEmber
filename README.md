@@ -59,9 +59,13 @@ $rp = '.\generated\service-desk\v01\workspace.rp'
 
 ## 效果展示
 
-以下是生成文件在 **Axure RP 11 浏览器预览**中的截图。GitHub 上可以直接看效果；截图不是在线 Demo，也不需要先下载原型才能看到。
+以下是砚生成的原型效果，GitHub 上可以直接看图，无需下载 `.rp`。这些是展示图，不是在线 Demo。
 
-**桌面 Web · 门店运维台** — 原生中继器、筛选、详情面板和表单。
+**桌面 Web · FORMA Audio Field 01** — 高保真耳机商品详情页，包含商品图册、规格区和购买面板。下图为编译器渲染的初始画面。[查看示例源码](examples/forma-audio/product.rp1)
+
+![FORMA Audio Field 01：耳机商品详情、商品图册与规格区](docs/images/forma-field-01.jpg)
+
+**桌面 Web · 门店运维台** — 原生中继器、筛选、详情面板和表单。下图截自 Axure RP 11 浏览器预览。
 
 ![门店运维台：桌面 Web 工单队列，截自 Axure RP 11 浏览器预览](docs/images/service-desk-queue.png)
 
