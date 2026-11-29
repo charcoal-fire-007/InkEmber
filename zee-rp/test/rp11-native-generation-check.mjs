@@ -13,6 +13,7 @@ import { callCommandTool } from '../scripts/mcp-tools.mjs';
 const script = fileURLToPath(new URL('../scripts/proto.mjs', import.meta.url));
 const spec = fileURLToPath(new URL('../examples/authoring/rp11-panel.rp1', import.meta.url));
 const filterSpec = fileURLToPath(new URL('../examples/rp-language/benchmark_4_conditional_kanban.rp1', import.meta.url));
+const rowVisibilitySpec = fileURLToPath(new URL('../examples/authoring/rp11-row-visibility.rp1', import.meta.url));
 
 test('RP/1 target=11 generates a native two-state panel and actions', {
   skip: process.env.AXURE_BLANK_TEMPLATE_RP11 ? false : 'Set AXURE_BLANK_TEMPLATE_RP11 to a single-page RP 11 blank file',
@@ -67,6 +68,28 @@ test('RP 11 expression filters serialize their rule in Filter', {
   assert.ok(rules.length > 0);
   assert.ok(rules.every(rule => /^\[\[.+\]\]$/.test(rule)), JSON.stringify(rules));
   assert.ok(rules.some(rule => rule.includes('TargetItem.status')));
+});
+
+test('RP 11 repeater row visibility is immediate without changing normal page fades', {
+  skip: process.env.AXURE_BLANK_TEMPLATE_RP11 ? false : 'Set AXURE_BLANK_TEMPLATE_RP11 to a single-page RP 11 blank file',
+}, (t) => {
+  const work = mkdtempSync(join(tmpdir(), 'zee-rp11-row-vis-'));
+  t.after(() => rmSync(work, { recursive: true, force: true }));
+  const output = join(work, 'row-visibility.rp');
+  const result = spawnSync(process.execPath, [script, 'generate', '--spec', rowVisibilitySpec, '--out-dir', work, '--out-rp', output],
+    { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
+  assert.equal(result.status, 0, result.stderr || result.stdout || result.error?.message);
+  const fades = [];
+  for (const record of readRecords(readFileSync(output)).filter(r => r.className === 'Axure:Page')) {
+    for (const object of parsePayload(record).objects.values()) {
+      if (object.className !== 'Axure:FadeWidgetInfo') continue;
+      const values = ['duration', 'easing', 'DurationHide', 'EasingHide'].map(key => field(object.body, key)?.value);
+      fades.push({ action: field(object.body, 'fade-action-type')?.value, values });
+    }
+  }
+  assert.deepEqual(fades.filter(fade => fade.action !== 2).map(fade => fade.action).sort(), [0, 0, 0, 1, 1]);
+  for (const fade of fades.filter(fade => fade.action !== 2)) assert.deepEqual(fade.values, [0, 0, 0, 0]);
+  assert.deepEqual(fades.filter(fade => fade.action === 2).map(fade => fade.values), [[250, 1, 250, 1]]);
 });
 
 const resultOf = (name, args) => {

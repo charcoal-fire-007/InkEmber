@@ -2478,6 +2478,12 @@ class Frontend:
                 "aggregateInitialization": True,
                 "events": [{"event": "OnLoad", "cases": cases}],
             })
+        def row_visibility(kind, target):
+            # Item Loaded applies row state, not a visual transition. Axure can
+            # dispose a row on filter/update while a fade callback still holds
+            # its old DOM id. Apply compiler-generated row visibility immediately.
+            return {"type": kind, "target": target, "animation": "none", "duration": 0}
+
         for h_scope, h_logical, h_ptr in self.initial_hidden_nodes:
             if h_logical not in self.symbols:
                 continue
@@ -2489,7 +2495,7 @@ class Frontend:
                     "events": [{"event": "OnItemLoad", "cases": [{
                         "description": "RP/1 initial hidden",
                         "isNewIfGroup": True,
-                        "actions": [{"type": "hide", "target": h_name}],
+                        "actions": [row_visibility("hide", h_name)],
                     }]}],
                 })
             else:
@@ -2505,11 +2511,11 @@ class Frontend:
         for rep_id, scope, cond_expr, then_ids, else_ids, cond_ptr in self.row_conditionals:
             rep_ctx = self.repeaters[rep_id]
             cond_ast = self.condition(cond_expr, scope, cond_ptr)
-            then_acts = [{"type": "show", "target": self.symbols[tid]["name"]} for tid in then_ids] + [
-                {"type": "hide", "target": self.symbols[eid]["name"]} for eid in else_ids
+            then_acts = [row_visibility("show", self.symbols[tid]["name"]) for tid in then_ids] + [
+                row_visibility("hide", self.symbols[eid]["name"]) for eid in else_ids
             ]
-            else_acts = [{"type": "hide", "target": self.symbols[tid]["name"]} for tid in then_ids] + [
-                {"type": "show", "target": self.symbols[eid]["name"]} for eid in else_ids
+            else_acts = [row_visibility("hide", self.symbols[tid]["name"]) for tid in then_ids] + [
+                row_visibility("show", self.symbols[eid]["name"]) for eid in else_ids
             ]
             cases = [{"description": "RP/1 row when-then", "isNewIfGroup": True, "condition": "if", "when": cond_ast, "actions": then_acts}]
             if else_acts:

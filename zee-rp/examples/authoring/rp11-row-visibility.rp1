@@ -1,0 +1,26 @@
+rp/1 target=11 name="Row visibility regression" domain=web theme=enterprise-light
+
+model Ticket id=id status="enum(new,closed)"
+dataset tickets model=Ticket
+  - id=TK-01 status=new
+  - id=TK-02 status=closed
+  - id=TK-03 status=new
+
+page #home [560x360] name="Row visibility"
+  box #canvas [560x360] layout=stack fill=#FFFFFF
+    button #closed [120x42] "Closed" x=20 y=20
+      +onClick [{"type":"data-filter","target":"queue","name":"status","where":"=item.status == 'closed'"}]
+    button #all [120x42] "All" x=155 y=20
+      +onClick [{"type":"data-clear-filter","target":"queue"}]
+    button #resolve [120x42] "Close TK-01" x=290 y=20
+      +onClick [{"type":"data-update","target":"queue","where":"=item.id == 'TK-01'","set":{"status":"closed"}}]
+    button #toggle_note [126x42] "Toggle note" x=20 y=254
+      +onClick [{"type":"toggle","target":"note"}]
+    label #note [200x36] "Ordinary page visibility" x=155 y=257
+    repeater #queue [300x150] x=20 y=93 dataset=tickets key=id rowHeight=44 rowGap=0
+      :template
+        box #ticket [300x44] layout=stack
+          label #row_id [100x40] "=item.id" x=0 y=0
+          badge #badge_new [96x30] "New" x=116 y=5 when="=item.status == 'new'" fill=#F1DBC5 color=#65330D
+          badge #badge_closed [96x30] "Closed" x=116 y=5 when="=item.status == 'closed'" fill=#DEE9FA color=#1F4373
+          label #private [62x30] "Hidden" x=224 y=5 hidden=true

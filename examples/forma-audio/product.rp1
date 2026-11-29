@@ -1,0 +1,118 @@
+# Fictional design study. No accounts, payments or backend.
+rp/1 target=11 name="FORMA Audio · Field 01" domain=web theme=enterprise-light
+
+palette:
+  $paper = #F8F6F2
+  $white = #FFFDF9
+  $ink = #201F23
+  $muted = #676166
+  $line = #DDD8D2
+  $wine = #552339
+  $wine-deep = #3B1527
+  $rose = #EEE1E6
+
+var $finish = "夜莓红"
+var $qty = 0
+var $info = "spec"
+
+page #product [1360x920] name="Field 01"
+  box #surface [1360x920] layout=stack fill=$paper
+    box #masthead [1360x72] x=0 y=0 fill=$white
+    box #masthead_rule [1360x1] x=0 y=71 fill=$line
+    label #wordmark [220x37] "FORMA / AUDIO" x=62 y=18 fontSize=20 fontWeight=700 letterSpacing=2 color=$ink
+    label #store [174x22] "中国大陆 · CNY" x=990 y=25 align=right fontSize=12 color=$muted
+    button #open_bag [111x38] "='购物袋  (' + text(var.qty) + ')'" x=1186 y=17 fill=$white stroke=$line color=$ink radius=18 fontSize=13 styles={"hover":{"fill":"#EEE1E6"}}
+      +onClick [{"type":"show","target":"bag"}]
+    label #path [380x22] "FORMA AUDIO   /   头戴式耳机   /   FIELD 01" x=63 y=94 fontSize=12 color=$muted letterSpacing=1
+
+    # The gallery is raster artwork only, never a flattened interface.
+    dynamic-panel #gallery [756x502] x=62 y=130
+      :state berry
+        image #berry_hero [756x502] src="assets/berry.jpg"
+      :state stone
+        image #stone_hero [756x502] src="assets/stone.jpg"
+      :state detail
+        image #detail_hero [756x502] src="assets/detail.jpg"
+    button #angle_full [91x34] "整机" x=62 y=646 fill=$white stroke=$line color=$ink radius=2 fontSize=13 selected=true styles={"selected":{"stroke":"#552339","color":"#552339"},"hover":{"fill":"#EEE1E6"}}
+      +onClick {"cases":[{"when":"=var.finish == '夜莓红'","actions":[{"type":"set-panel-state","target":"gallery","state":"berry"},{"type":"set-selected","target":"angle_full","selected":true},{"type":"set-selected","target":"angle_detail","selected":false}]},{"else":true,"actions":[{"type":"set-panel-state","target":"gallery","state":"stone"},{"type":"set-selected","target":"angle_full","selected":true},{"type":"set-selected","target":"angle_detail","selected":false}]}]}
+    button #angle_detail [91x34] "材质细节" x=163 y=646 fill=$white stroke=$line color=$ink radius=2 fontSize=13 styles={"selected":{"stroke":"#552339","color":"#552339"},"hover":{"fill":"#EEE1E6"}}
+      +onClick [{"type":"set-panel-state","target":"gallery","state":"detail"},{"type":"set-selected","target":"angle_full","selected":false},{"type":"set-selected","target":"angle_detail","selected":true}]
+    label #gallery_note [352x34] "细节图以夜莓红为例" x=466 y=646 align=right color=$muted fontSize=12
+
+    label #category [406x25] "头戴式无线降噪耳机" x=874 y=138 fontSize=14 color=$wine fontWeight=700 letterSpacing=1
+    label #name [416x76] "Field 01" x=870 y=163 fontSize=64 color=$ink
+    label #description_one [420x28] "通勤时降噪，交谈时切到通透模式。" x=874 y=245 fontSize=15 color=$muted
+    label #description_two [420x28] "柔软头梁和可替换耳垫，适合长时间佩戴。" x=874 y=273 fontSize=15 color=$muted
+    label #price [160x48] "¥2,699" x=874 y=321 fontSize=34 color=$ink
+    label #tax [180x27] "含税 · 中国大陆包邮" x=1045 y=336 fontSize=12 color=$muted
+    box #buy_rule [422x1] x=874 y=390 fill=$line
+    label #finish_heading [407x28] "='配色：' + var.finish" x=874 y=407 fontSize=15 fontWeight=700 color=$ink
+    button #choose_berry [126x42] "●   夜莓红" x=874 y=443 fill=$white stroke=$line color=$wine radius=2 fontSize=14 selected=true styles={"selected":{"fill":"#EEE1E6","stroke":"#552339"},"hover":{"stroke":"#552339"}}
+      +onClick [{"set":{"$finish":"夜莓红"}},{"type":"set-panel-state","target":"gallery","state":"berry"},{"type":"set-selected","target":"choose_berry","selected":true},{"type":"set-selected","target":"choose_stone","selected":false},{"type":"set-selected","target":"angle_full","selected":true},{"type":"set-selected","target":"angle_detail","selected":false}]
+    button #choose_stone [126x42] "○   雾砂白" x=1010 y=443 fill=$white stroke=$line color=$ink radius=2 fontSize=14 styles={"selected":{"fill":"#EFEAE1","stroke":"#552339"},"hover":{"stroke":"#552339"}}
+      +onClick [{"set":{"$finish":"雾砂白"}},{"type":"set-panel-state","target":"gallery","state":"stone"},{"type":"set-selected","target":"choose_berry","selected":false},{"type":"set-selected","target":"choose_stone","selected":true},{"type":"set-selected","target":"angle_full","selected":true},{"type":"set-selected","target":"angle_detail","selected":false}]
+    label #stock_ready [420x25] "●   有现货 · 预计 1–2 个工作日发出" x=874 y=505 color=$wine fontSize=13 when="=var.finish == '夜莓红'"
+    label #stock_wait [420x25] "○   补货中 · 暂不接受下单" x=874 y=505 color=$muted fontSize=13 when="=var.finish == '雾砂白'"
+    button #add [422x54] "加入购物袋  →" x=874 y=544 fill=$wine stroke=$wine color=#FFFFFF radius=3 fontSize=16 fontWeight=700 when="=var.finish == '夜莓红'" styles={"hover":{"fill":"#3B1527"}}
+      +onClick {"cases":[{"when":"=var.qty < 3","actions":[{"set":{"$qty":"=var.qty + 1"}},{"type":"show","target":"bag"}]},{"else":true,"actions":[{"type":"show","target":"bag"}]}]}
+    badge #unavailable [422x54] "暂时缺货" x=874 y=544 fill=#EDE8E4 color=#5E5758 radius=3 fontSize=16 fontWeight=700 when="=var.finish == '雾砂白'"
+    label #promise [422x26] "中国大陆免运费     /     15 天退货     /     2 年保修" x=874 y=615 align=center fontSize=12 color=$muted
+
+    box #info_line [1236x1] x=62 y=704 fill=$line
+    button #tab_specs [112x40] "技术规格" x=62 y=719 fill=$paper stroke=$paper color=$muted radius=0 fontSize=15 selected=true styles={"selected":{"fill":"#EEE1E6","color":"#552339"},"hover":{"fill":"#EEE1E6"}}
+      +onClick [{"set":{"$info":"spec"}},{"type":"set-selected","target":"tab_specs","selected":true},{"type":"set-selected","target":"tab_shipping","selected":false}]
+    button #tab_shipping [112x40] "配送与退货" x=184 y=719 fill=$paper stroke=$paper color=$muted radius=0 fontSize=15 styles={"selected":{"fill":"#EEE1E6","color":"#552339"},"hover":{"fill":"#EEE1E6"}}
+      +onClick [{"set":{"$info":"shipping"}},{"type":"set-selected","target":"tab_specs","selected":false},{"type":"set-selected","target":"tab_shipping","selected":true}]
+    box #specs [1236x96] layout=stack x=62 y=780 when="=var.info == 'spec'"
+      label #battery [360x44] "40 小时" x=0 y=0 fontSize=32 color=$ink
+      label #battery_note [360x26] "开启主动降噪时的续航" x=0 y=50 fontSize=14 color=$muted
+      box #spec_separator_1 [1x72] x=389 y=6 fill=$line
+      label #driver [360x44] "40 mm" x=418 y=0 fontSize=32 color=$ink
+      label #driver_note [360x26] "复合振膜动圈单元" x=418 y=50 fontSize=14 color=$muted
+      box #spec_separator_2 [1x72] x=809 y=6 fill=$line
+      label #mass [330x44] "285 g" x=840 y=0 fontSize=32 color=$ink
+      label #mass_note [332x26] "单机重量，不含收纳包" x=840 y=50 fontSize=14 color=$muted
+    box #shipping [1236x96] layout=stack x=62 y=780 when="=var.info == 'shipping'"
+      label #shipping_title [480x31] "配送" x=0 y=0 fontSize=18 fontWeight=700 color=$ink
+      label #shipping_note [526x32] "中国大陆免运费，现货 1–2 个工作日发出。" x=0 y=39 fontSize=14 color=$muted
+      label #return_title [500x31] "退货与保修" x=620 y=0 fontSize=18 fontWeight=700 color=$ink
+      label #return_note [580x32] "签收后 15 天内可申请退货；整机保修 2 年。" x=620 y=39 fontSize=14 color=$muted
+
+    dynamic-panel #bag [1360x920] x=0 y=0 z=100 hidden=true
+      :state sheet
+        box #sheet [1360x920] layout=stack
+          button #dismiss [892x920] "" x=0 y=0 fill=#20191F stroke=#20191F opacity=0.52 radius=0
+            +onClick [{"type":"hide","target":"bag"}]
+          box #drawer [468x920] x=892 y=0 fill=$white
+          label #bag_title [327x62] "购物袋" x=923 y=30 fontSize=30 fontWeight=700 color=$ink
+          button #close_bag [42x42] "×" x=1288 y=40 fill=$white stroke=$line color=$ink radius=20 fontSize=24 styles={"hover":{"fill":"#EEE1E6"}}
+            +onClick [{"type":"hide","target":"bag"}]
+          box #bag_rule [406x1] x=923 y=105 fill=$line
+          box #empty [406x244] layout=stack x=923 y=139 when="=var.qty == 0"
+            label #empty_title [406x42] "购物袋里还没有商品" x=0 y=24 fontSize=22 fontWeight=700 color=$ink
+            label #empty_note [406x29] "选好配色后，就可以把 Field 01 加进来。" x=0 y=76 fontSize=14 color=$muted
+            button #continue_empty [406x48] "继续选购" x=0 y=131 fill=$wine stroke=$wine color=#FFFFFF radius=3 fontSize=15
+              +onClick [{"type":"hide","target":"bag"}]
+          box #line_item [406x172] layout=stack x=923 y=137 when="=var.qty > 0"
+            image #bag_photo [110x110] x=0 y=0 src="assets/berry-thumb.jpg"
+            label #bag_product [250x33] "Field 01" x=127 y=0 fontSize=26 color=$ink
+            label #bag_finish [250x25] "夜莓红 · 头戴式无线耳机" x=128 y=38 fontSize=13 color=$muted
+            button #decrease [35x35] "−" x=128 y=75 fill=$white stroke=$line color=$ink radius=2 fontSize=18
+              +onClick [{"set":{"$qty":"=var.qty - 1"}}]
+            label #bag_qty [40x35] "=text(var.qty)" x=164 y=75 align=center fontSize=15 color=$ink
+            button #increase [35x35] "+" x=205 y=75 fill=$white stroke=$line color=$ink radius=2 fontSize=18 when="=var.qty < 3"
+              +onClick [{"set":{"$qty":"=var.qty + 1"}}]
+            badge #limit_plus [35x35] "+" x=205 y=75 fill=#EDE8E4 color=$muted radius=2 fontSize=18 when="=var.qty == 3"
+            button #remove [45x35] "移除" x=361 y=75 fill=$white stroke=$white color=$muted radius=0 fontSize=13 styles={"hover":{"fill":"#EEE1E6"}}
+              +onClick [{"set":{"$qty":0}}]
+            label #limit_note [275x23] "每位顾客最多购买 3 件" x=128 y=119 fontSize=12 color=$wine when="=var.qty == 3"
+            box #line_end [406x1] x=0 y=159 fill=$line
+          box #summary [406x290] layout=stack x=923 y=328 when="=var.qty > 0"
+            label #item_subtotal [140x34] "商品小计" x=0 y=0 fontSize=15 color=$ink
+            label #subtotal [205x34] "='¥' + text(var.qty * 2699)" x=201 y=0 align=right fontSize=20 fontWeight=700 color=$ink
+            label #ship_cost_title [130x31] "配送费用" x=0 y=42 fontSize=14 color=$muted
+            label #ship_cost [155x31] "免运费" x=251 y=42 align=right fontSize=14 color=$muted
+            box #summary_rule [406x1] x=0 y=93 fill=$line
+            label #scope_notice [406x46] "这是商品原型；不会创建订单或收取费用。" x=0 y=109 fontSize=13 color=$muted
+            button #continue [406x48] "继续选购" x=0 y=172 fill=$wine stroke=$wine color=#FFFFFF radius=3 fontSize=15 styles={"hover":{"fill":"#3B1527"}}
+              +onClick [{"type":"hide","target":"bag"}]

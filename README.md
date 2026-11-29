@@ -4,23 +4,23 @@
 
 把 AI 写的界面和交互编译成可编辑的 Axure `.rp`。面向 Windows 与 Axure RP 11，支持桌面 Web 和移动端原型。
 
-[快速开始](#快速开始) · [Windows 安装](README-RP11.md) · [工单台案例](examples/service-desk/README.md) · [MIT](LICENSE)
+[快速开始](#快速开始) · [Windows 安装](README-RP11.md) · [高保真案例](examples/forma-audio/README.md) · [MIT](LICENSE)
 
-![栈务门店运维台：待分派、处理中和已完成工单计数，以及可筛选的工单列表](docs/images/service-desk-queue.png)
+![FORMA Audio Field 01：耳机商品详情、配色选择、购买区与技术规格](docs/images/forma-field-01.jpg)
 
-## 示例：栈务 · 门店运维台
+## 示例：FORMA Audio · Field 01
 
-> 静安寺店的收银机无法结算。调度员需要找到异常工单、指派负责人，并在恢复后结单。
+一页桌面商品详情，覆盖从看图、选规格到加入购物袋的流程。图为编译器渲染的初始画面；商品照之外，文字、按钮、状态面板和交互都可在 Axure 中编辑。
 
 | 试一遍 | 观察结果 |
 | --- | --- |
-| 切到「待分派」，搜索 `WO-1048` | 状态与关键词组合筛选；没有匹配项时显示空状态。 |
-| 打开详情，选「陈伊」并确认分派 | 未选负责人时不能提交；分派后工单移入「处理中」。 |
-| 打开同一工单，确认完成 | 工单进入「已完成」，列表和顶部计数同步变化。 |
+| 切到「雾砂白」 | 商品主图同步更新，加入购物袋变为不可操作的缺货状态。 |
+| 切回「夜莓红」，加入购物袋 | 数量、顶部角标和小计联动；限购 3 件，移除后回到空袋。 |
+| 点击「材质细节」「配送与退货」 | 在同一页查看细节图和配送规则，不需要另建页面。 |
 
-[查看详情与分派截图](examples/service-desk/README.md) · [查看 RP/1 源码](examples/service-desk/workspace.rp1)
+[设计参考、素材署名与验证方式](examples/forma-audio/README.md) · [RP/1 源码](examples/forma-audio/product.rp1)
 
-截图来自真实 Axure RP 11 浏览器预览。列表是原生中继器，详情是动态面板，负责人是原生下拉框。可以在 Axure 里检查数据、改控件或接着加交互。示例使用虚构数据，不连接后台。
+**其他示例：**[栈务 · 门店运维台](examples/service-desk/README.md) 展示原生中继器如何搜索、分派和结单，附 Axure 浏览器预览截图和跨目录改稿步骤。两个示例均使用虚构业务数据，不连接后台。
 
 ## 快速开始
 
@@ -28,10 +28,10 @@
 
 ```powershell
 # 生成 .rp，不打开 Axure
-.\bin\axure.cmd gen .\examples\service-desk\workspace.rp1 .\generated\service-desk\v01\workspace.rp --version 11
+.\bin\axure.cmd gen .\examples\forma-audio\product.rp1 .\generated\forma-audio\v01\Field-01.rp --version 11
 
 # 需要展示时才打开浏览器预览
-.\bin\axure.cmd preview .\generated\service-desk\v01\workspace.rp
+.\bin\axure.cmd preview .\generated\forma-audio\v01\Field-01.rp
 ```
 
 [跑一次改稿](examples/service-desk/README.md#继续改稿) · [把砚交给其他 AI](README-RP11.md#5-接给其他-ai)

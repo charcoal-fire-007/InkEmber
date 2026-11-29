@@ -138,6 +138,7 @@
     "examples/authoring/list-detail.rp1",
     "examples/authoring/mobile-cards.rp1",
     "examples/authoring/rp11-panel.rp1",
+    "examples/authoring/rp11-row-visibility.rp1",
     "examples/authoring/step-form.rp1",
     "examples/build-native-demo.mjs",
     "examples/generate-assets.py",
