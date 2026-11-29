@@ -16,45 +16,6 @@
 
 **砚是本地 CLI**，不内置模型，不需要 API Key、MCP 或 Computer Use。云端 AI 可以写 `.rp1`，但不能替你操作本机 Axure；按下方步骤在 Windows 上运行即可。
 
-## 快速开始
-
-**准备环境：** Windows、Git、Node.js 18+（推荐 22+）、Python 3.11+ 和 Axure RP 11。以下命令在 PowerShell 中运行，不用 `npm install`。
-
-### 1. 克隆并安装
-
-```powershell
-git clone https://github.com/charcoal-fire-007/InkEmber.git
-cd InkEmber
-python -m venv .venv
-$env:AXURE_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
-& $env:AXURE_PYTHON -m pip install -r .\requirements.txt
-New-Item -ItemType Directory -Path .\data -Force | Out-Null
-```
-
-在 Axure RP 11 里新建项目，只留一个名为 `Page 1` 的空白页，把文件保存为仓库内的 **`data\blank-rp11.rp`**。这是生成原生文件用的模板，只需准备一次。模板放在其他位置、Axure 装在非默认目录，或 AI 使用的是另开的终端时，参考 [环境配置说明](README-RP11.md#1-安装与准备)。
-
-### 2. 跑通生成、改稿和预览
-
-先用仓库附带的源码检查环境是否就绪。下面是可以按顺序执行的三个独立命令；只想生成文件，跑第一条即可。
-
-```powershell
-$src = '.\examples\service-desk\workspace.rp1'
-$rp = '.\generated\service-desk\v01\workspace.rp'
-
-# 生成第一版，不启动 Axure
-.\bin\axure.cmd gen $src $rp --version 11
-
-# 写出第二版，不覆盖 v01
-.\bin\axure.cmd revise .\examples\service-desk\revision.json
-
-# 需要展示时，再打开第二版的本机浏览器预览
-.\bin\axure.cmd preview .\generated\service-desk\v02\workspace.rp
-```
-
-做自己的原型时，把 `$src` 换成 AI 写好的 `.rp1`，输出选一个新的目录。继续改稿时，让 AI 根据上一版的源码、`.rp` 和修改要求生成请求 JSON。只交付给设计师编辑，发 `.rp` 即可；还要用砚改稿，就同时保留 `.rp1`、`.rp.baseline.json` 和源码引用的素材。
-
-重复预览同一份文件会尝试复用工具开启的窗口。切换文件时，工具只正常关闭它自己打开的 Axure 窗口；遇到保存提示会停下来，不会替你丢弃改动。命令参数和排错见 [Windows 使用说明](README-RP11.md)。
-
 ## 效果展示
 
 **左边看成品，右边看打开 `.rp` 后能改什么。** 蓝框是独立元件的边界，黄色闪电标出已有交互。Skills 社区右图截自 Axure RP 11 编辑器；其余右图按实际 `.rp` 的元件坐标和事件标注。GitHub 上可以直接看图，图片本身不是在线原型。
@@ -113,6 +74,45 @@ $rp = '.\generated\service-desk\v01\workspace.rp'
 </table>
 
 地图是独立图片，标题和路线数据可以改字；页签切换动态面板状态，收藏按钮可切换显示状态。[查看切换并收藏后的实测画面](docs/images/trail-mobile-saved.png) · [参考动态面板入门源码](examples/mobile-panel.rp1)
+
+## 快速开始
+
+**准备环境：** Windows、Git、Node.js 18+（推荐 22+）、Python 3.11+ 和 Axure RP 11。以下命令在 PowerShell 中运行，不用 `npm install`。
+
+### 1. 克隆并安装
+
+```powershell
+git clone https://github.com/charcoal-fire-007/InkEmber.git
+cd InkEmber
+python -m venv .venv
+$env:AXURE_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
+& $env:AXURE_PYTHON -m pip install -r .\requirements.txt
+New-Item -ItemType Directory -Path .\data -Force | Out-Null
+```
+
+在 Axure RP 11 里新建项目，只留一个名为 `Page 1` 的空白页，把文件保存为仓库内的 **`data\blank-rp11.rp`**。这是生成原生文件用的模板，只需准备一次。模板放在其他位置、Axure 装在非默认目录，或 AI 使用的是另开的终端时，参考 [环境配置说明](README-RP11.md#1-安装与准备)。
+
+### 2. 跑通生成、改稿和预览
+
+先用仓库附带的源码检查环境是否就绪。下面是可以按顺序执行的三个独立命令；只想生成文件，跑第一条即可。
+
+```powershell
+$src = '.\examples\service-desk\workspace.rp1'
+$rp = '.\generated\service-desk\v01\workspace.rp'
+
+# 生成第一版，不启动 Axure
+.\bin\axure.cmd gen $src $rp --version 11
+
+# 写出第二版，不覆盖 v01
+.\bin\axure.cmd revise .\examples\service-desk\revision.json
+
+# 需要展示时，再打开第二版的本机浏览器预览
+.\bin\axure.cmd preview .\generated\service-desk\v02\workspace.rp
+```
+
+做自己的原型时，把 `$src` 换成 AI 写好的 `.rp1`，输出选一个新的目录。继续改稿时，让 AI 根据上一版的源码、`.rp` 和修改要求生成请求 JSON。只交付给设计师编辑，发 `.rp` 即可；还要用砚改稿，就同时保留 `.rp1`、`.rp.baseline.json` 和源码引用的素材。
+
+重复预览同一份文件会尝试复用工具开启的窗口。切换文件时，工具只正常关闭它自己打开的 Axure 窗口；遇到保存提示会停下来，不会替你丢弃改动。命令参数和排错见 [Windows 使用说明](README-RP11.md)。
 
 ## 项目架构
 
