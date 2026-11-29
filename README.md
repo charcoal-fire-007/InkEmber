@@ -2,11 +2,7 @@
 
 **AI驱动Axure画原型图**
 
-[效果展示](#效果展示) · [交给 AI](#交给-ai) · [快速开始](#快速开始) · [项目架构](#项目架构)
-
 ## 交给 AI
-
-安装后，用能**读写本机文件、执行终端命令**的 AI 打开仓库，先让它读 [Windows 使用说明](README-RP11.md)，再直接说需求。生成的是 **Axure RP 11 可编辑 `.rp`**，不是贴图。文字、图片、卡片和交互都能单独修改，见[成品与元件拆分对照](#效果展示)。
 
 | 你可以这样说 | AI 怎么做 |
 | --- | --- |
@@ -32,7 +28,7 @@
 
 [下载可编辑 `.rp`（ZIP）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/skills-community-editable.zip) · 解压后用 Axure RP 11 打开。案例参考 [ModelScope Skills 中心](https://modelscope.cn/)，仅用于展示还原与编辑能力。
 
-<details>
+<details open>
   <summary>放大看黄色闪电：搜索提示、点击关闭</summary>
   <p><img src="docs/images/skills-community-interactions.png" alt="Axure 编辑器截图局部：搜索框聚焦和失焦时切换提示，点击知道了隐藏提示"></p>
 </details>
@@ -126,8 +122,8 @@ $rp = '.\generated\service-desk\v01\workspace.rp'
 | [`revise.mjs`](engine/scripts/revise.mjs) · 版本改稿 | 对照生成时的基线、当前源码和 Axure 手改内容，生成新稿。支持的修改会合并；两边对同一属性给出不同结果时，默认报告冲突，不覆盖原稿。 |
 | [`tools/preview-windows.py`](tools/preview-windows.py) · 预览 | 仅在收到预览命令时打开本机 Axure RP 11 并触发浏览器预览。生成和改稿不依赖它。 |
 
-**适用范围：** 主流程面向 Windows 和 Axure RP 11，已验证移动端、跨页表单和带中继器的 Web 工作台。可编辑的是原生文字、按钮、面板等元件；照片和导入的插画仍是图片。不是所有 Axure 元件和交互都已验证，也不生成生产系统或后端。[RP/1 语法参考](engine/references/rp-language.md) · [支持范围与交付](README-RP11.md#7-支持范围与交付)
-
 ## 来源与许可
 
-`engine/` 保留了 [LilZeeCN/zee-rp](https://github.com/LilZeeCN/zee-rp) 中用于 RP/1 编译和 Axure 文件读写的代码。源码采用 [MIT](LICENSE)，上游代码与素材见[第三方署名](THIRD-PARTY.md)。本项目与 Axure 官方无隶属关系。
+感谢 [LilZeeCN/zee-rp](https://github.com/LilZeeCN/zee-rp) 及其贡献者开源对 Axure `.rp` 文件格式的研究和工具。`engine/` 保留了其中用于 RP/1 编译和 Axure 文件读写的代码。
+
+源码采用 [MIT](LICENSE)，上游代码与素材见[第三方署名](THIRD-PARTY.md)。本项目与 Axure 官方无隶属关系。
