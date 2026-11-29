@@ -18,19 +18,17 @@
 
 ## 效果展示
 
-**左边看成品，右边看打开 `.rp` 后能改什么。** 蓝框是独立元件的边界，黄色闪电标出已有交互。Skills 社区右图截自 Axure RP 11 编辑器；其余右图按实际 `.rp` 的元件坐标和事件标注。GitHub 上可以直接看图，图片本身不是在线原型。
-
 ### 桌面 Web · Skills 社区
 
-<table>
-  <tr><th width="50%">原型效果 · 高保真还原</th><th width="50%">编辑结构 · Axure RP 11 实拍</th></tr>
-  <tr>
-    <td><a href="docs/images/skills-community-preview.png"><img src="docs/images/skills-community-preview.png" width="960" alt="Skills 社区首页：导航、横幅、搜索和技能卡片"></a></td>
-    <td><a href="docs/images/skills-community-editor.png"><img src="docs/images/skills-community-editor.png" width="960" alt="同一页面的 Axure 可编辑版：标题、图标、卡片文字和输入框各自有边界，支持交互的元件带黄色闪电"></a></td>
-  </tr>
-</table>
+**原型效果 · 高保真还原**
 
-右图的导航文字、卡片标题、计数和搜索框能分别修改；Logo、品牌小图和部分横幅装饰是可替换的图片元件。左图是像素还原版，右图是独立编辑的重建版，字体细节略有差别。
+[![Skills 社区首页：导航、横幅、搜索和技能卡片](docs/images/skills-community-preview.png)](docs/images/skills-community-preview.png)
+
+**编辑结构 · Axure RP 11 实拍**
+
+[![Skills 社区可编辑版：蓝框标出独立元件，黄色闪电标出已有交互](docs/images/skills-community-editor.png)](docs/images/skills-community-editor.png)
+
+编辑版的导航文字、卡片标题、计数和搜索框能分别修改；Logo、品牌小图和部分横幅装饰是可替换的图片元件。编辑版是独立重建的，字体细节与像素还原版略有差别。
 
 [下载可编辑 `.rp`（ZIP）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/skills-community-editable.zip) · 解压后用 Axure RP 11 打开。案例参考 [ModelScope Skills 中心](https://modelscope.cn/)，仅用于展示还原与编辑能力。
 
