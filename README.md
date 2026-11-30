@@ -1,13 +1,13 @@
 # 砚InkEmber
 
-## 35 秒实录：从 Codex 一句话到可编辑的 Axure 原型
+## 一句话让 AI 生成可编辑的 Axure 原型
 
-[![Codex 提出需求，砚生成 RP 11，浏览器验证预约，在 Axure 改标题并查看按钮交互](docs/images/inkember-demo.gif)](https://github.com/charcoal-fire-007/InkEmber/releases/download/workflow-demo/inkember-codex-demo.mp4)
+![Codex 提出需求，砚生成 RP 11，浏览器验证预约，在 Axure 改标题并查看按钮交互](docs/images/inkember-demo.gif)
 
-[查看完整视频（MP4）](https://github.com/charcoal-fire-007/InkEmber/releases/download/workflow-demo/inkember-codex-demo.mp4) · AI 调用砚生成 `.rp`、按需打开预览，文字、按钮和交互都能在 Axure 里继续改。
+AI 调用砚生成 `.rp`、按需打开预览，文字、按钮和交互都能在 Axure 里继续改。
 
 <details>
-<summary><strong>一句话让 AI 生成可编辑的 Axure 原型</strong> · 展开看示例</summary>
+<summary>展开看提示词示例</summary>
 
 | 你可以这样说 | AI 怎么做 |
 | --- | --- |
