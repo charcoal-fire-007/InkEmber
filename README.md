@@ -76,6 +76,10 @@ AI 调用砚生成 `.rp`、按需打开预览，文字、按钮和交互都能�
 
 **准备环境：** Windows、Git、Node.js 18+（推荐 22+）、Python 3.11+ 和 Axure RP 11。以下命令在 PowerShell 中运行，不用 `npm install`。
 
+**Axure RP 11：** [官方下载（含 30 天试用）](https://www.axure.com/downloads) · [简体中文汉化包（东日，可选）](https://www.axure.com.cn/88390)。不装汉化包也能用砚。
+
+**学习用途：** 可以先用官方试用版；符合条件的师生可[申请免费教育订阅](https://www.axure.com/edu)，教育订阅仅限学习和教学等非商业用途。
+
 ### 1. 克隆并安装
 
 ```powershell
