@@ -71,6 +71,15 @@ $env:AXURE_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 
 可以直接这样交代 AI：「先读仓库首页和 Windows 使用说明。每次改稿都保留上一版，告诉我新 `.rp` 和源码在哪里。只有我说要看时才打开预览。」
 
+如果 AI 不确定支持哪些写法，先让它查能力清单；写好后再一次检查多处问题：
+
+```powershell
+.\bin\axure.cmd rp1 capabilities --topic functions
+.\bin\axure.cmd rp1 diagnose .\examples\service-desk\workspace.rp1
+```
+
+这两个命令输出 JSON，不打开 Axure。诊断通过不等于交互已经在 Axure 预览中验证。
+
 ## 6. 遇到问题时
 
 | 现象 | 下一步 |

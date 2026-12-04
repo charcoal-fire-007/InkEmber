@@ -1,0 +1,14 @@
+rp/1 target=11 name="RP1 Expressions" domain=web theme=enterprise-light
+var price = -2.5
+var separator = "= 合计"
+
+page #home name="Functions" canvas={"w":640,"h":430}
+  column #layout [640x430] padding=24 gap=14
+    label #caption [260x32] "= 合计"
+    label #escaped [260x32] "\=var.price"
+    input #sku [260x38] value="  a-b-c  "
+    label #clean [260x32] "=replace(trim(@sku), '-', '_')"
+    label #result [260x32] "Waiting"
+    label #copied [260x32] "Waiting"
+    button #calculate [110x42] "="
+      +onClick [{"type":"set-text","target":"result","text":"=text(round(var.price))"},{"type":"set-text","target":"copied","text":"= 合计"}]

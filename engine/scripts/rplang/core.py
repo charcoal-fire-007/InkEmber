@@ -4,6 +4,7 @@ import difflib
 import json
 import math
 import re
+from .functions import FUNCTIONS
 
 class LanguageError(ValueError):
     def __init__(self, code, pointer, message, suggestions=None, counterexample=None, candidate_patches=None):
@@ -412,7 +413,7 @@ DINGBAT_SAFE_MAP = str.maketrans({
 INLINE_EXPR_HINT_RE = re.compile(
     r"(\$[A-Za-z_]|@[A-Za-z_]|(?<![A-Za-z0-9_])(item|row|caller|var|widget|param)\.[A-Za-z_]"
     r"|==|!=|>=|<=|&&|\|\||[><+\-*/!]"
-    r"|\b(not|number|length|text|lower|upper|concat)\s*\()"
+    rf"|\b(?:{'|'.join(map(re.escape, FUNCTIONS))})\s*\()"
 )
 TOKEN_RE = re.compile(
     r"""\s*(?:"""
@@ -428,6 +429,19 @@ TOKEN_RE = re.compile(
 
 def sanitize_dingbats(val):
     return val
+
+
+def is_inline_expr_text(value):
+    """Don't interpret bare '=' or an '=' prefixed non-expression caption as code."""
+    if value.startswith("[[") and value.endswith("]]"):
+        return True
+    if not value.startswith("=") or value.startswith("=="):
+        return False
+    return bool(re.match(r"[A-Za-z_0-9$@!('\"+\-]", value[1:].lstrip()))
+
+
+def unescape_literal_text(value):
+    return value[1:] if value.startswith("\\=") else value
 
 
 def tokenize_inline_expr(text, path):
@@ -473,11 +487,15 @@ def parse_inline_expr(expr_text, path, prefer_condition=False):
     def peek():
         return tokens[idx[0]] if idx[0] < len(tokens) else (None, None)
 
+    def peek_op():
+        kind, value = peek()
+        return value if kind in ("OP1", "OP2") else None
+
     def consume(expected_val=None):
         tok = peek()
         if tok[0] is None:
             fail("E_EXPRESSION", path, "Unexpected end of expression")
-        if expected_val is not None and tok[1] != expected_val:
+        if expected_val is not None and peek_op() != expected_val:
             fail("E_EXPRESSION", path, f"Expected '{expected_val}', got '{tok[1]}'")
         idx[0] += 1
         return tok
@@ -509,17 +527,19 @@ def parse_inline_expr(expr_text, path, prefer_condition=False):
             return {"fn": "lower", "args": [recv]}
         if m_name == "toUpperCase" and len(args) == 0:
             return {"fn": "upper", "args": [recv]}
+        if m_name == "trim" and len(args) == 0:
+            return {"fn": "trim", "args": [recv]}
         if m_name == "concat" and len(args) >= 1:
             return {"fn": "concat", "args": [recv, *args]}
-        if m_name == "replace" and len(args) == 2 and args[1] == "":
-            return {"fn": "remove", "args": [recv, args[0]]}
+        if m_name == "replace" and len(args) == 2:
+            return {"fn": "remove", "args": [recv, args[0]]} if args[1] == "" else {"fn": "replace", "args": [recv, *args]}
         if m_name == "indexOf" and len(args) == 1:
             return {"_index_of": (recv, args[0])}
         fail("E_EXPRESSION", path, f"Unsupported method '.{m_name}()' in expression")
 
     def parse_or():
         left = parse_and()
-        while peek()[1] == "||":
+        while peek_op() == "||":
             consume("||")
             right = parse_and()
             if right == 0 and isinstance(left, dict) and (left.get("fn") == "number" or (left.get("op") == "*" and left.get("right") == 1)):
@@ -531,21 +551,21 @@ def parse_inline_expr(expr_text, path, prefer_condition=False):
 
     def parse_and():
         left = parse_eq()
-        while peek()[1] == "&&":
+        while peek_op() == "&&":
             consume("&&")
             left = {"op": "&&", "left": left, "right": parse_eq()}
         return left
 
     def parse_eq():
         left = parse_cmp()
-        while peek()[1] in ("==", "!="):
+        while peek_op() in ("==", "!="):
             op = consume()[1]
             left = {"op": op, "left": left, "right": parse_cmp()}
         return left
 
     def parse_cmp():
         left = parse_add()
-        while peek()[1] in (">", "<", ">=", "<="):
+        while peek_op() in (">", "<", ">=", "<="):
             op = consume()[1]
             right = parse_add()
             if isinstance(left, dict) and "_index_of" in left:
@@ -561,7 +581,7 @@ def parse_inline_expr(expr_text, path, prefer_condition=False):
 
     def parse_add():
         left = parse_mul()
-        while peek()[1] in ("+", "-"):
+        while peek_op() in ("+", "-"):
             op = consume()[1]
             node = {"op": op, "left": left, "right": parse_mul()}
             if op == "+":
@@ -571,7 +591,7 @@ def parse_inline_expr(expr_text, path, prefer_condition=False):
 
     def parse_mul():
         left = parse_unary()
-        while peek()[1] in ("*", "/"):
+        while peek_op() in ("*", "/"):
             op = consume()[1]
             right = parse_unary()
             if op == "*" and right == 1 and isinstance(left, dict) and (
@@ -583,7 +603,7 @@ def parse_inline_expr(expr_text, path, prefer_condition=False):
         return left
 
     def parse_unary():
-        tok_kind, tok_val = peek()
+        tok_val = peek_op()
         if tok_val == "!":
             consume("!")
             return {"fn": "not", "args": [parse_unary()]}
@@ -600,7 +620,7 @@ def parse_inline_expr(expr_text, path, prefer_condition=False):
 
     def parse_postfix():
         node = parse_primary()
-        while peek()[1] == ".":
+        while peek_op() == ".":
             consume(".")
             m_kind, m_raw = consume()
             if m_kind != "IDENT":
@@ -608,12 +628,12 @@ def parse_inline_expr(expr_text, path, prefer_condition=False):
             parts = m_raw.split(".")
             for idx_p, seg in enumerate(parts):
                 is_last = idx_p == len(parts) - 1
-                if is_last and peek()[1] == "(":
+                if is_last and peek_op() == "(":
                     consume("(")
                     args = []
-                    if peek()[1] != ")":
+                    if peek_op() != ")":
                         args.append(parse_or())
-                        while peek()[1] == ",":
+                        while peek_op() == ",":
                             consume(",")
                             args.append(parse_or())
                     consume(")")
@@ -628,7 +648,7 @@ def parse_inline_expr(expr_text, path, prefer_condition=False):
         tok_kind, tok_val = peek()
         if tok_kind is None:
             fail("E_EXPRESSION", path, "Unexpected end of expression")
-        if tok_val == "(":
+        if peek_op() == "(":
             consume("(")
             expr = parse_or()
             consume(")")
@@ -639,14 +659,14 @@ def parse_inline_expr(expr_text, path, prefer_condition=False):
         if tok_kind == "SIGIL":
             consume()
             sigil, name = tok_val[0], tok_val[1:]
-            if peek()[1] == "(" and "." in name:
+            if peek_op() == "(" and "." in name:
                 base_name, m_name = name.rsplit(".", 1)
                 recv = {"widget": {"ref": base_name}} if sigil == "@" else ({"_auto_path": base_name} if "." in base_name else {"_sigil_var": base_name})
                 consume("(")
                 args = []
-                if peek()[1] != ")":
+                if peek_op() != ")":
                     args.append(parse_or())
-                    while peek()[1] == ",":
+                    while peek_op() == ",":
                         consume(",")
                         args.append(parse_or())
                 consume(")")
@@ -662,15 +682,17 @@ def parse_inline_expr(expr_text, path, prefer_condition=False):
             return {"_sigil_var": name}
         if tok_kind == "IDENT":
             consume()
-            if peek()[1] == "(":
+            if peek_op() == "(":
                 consume("(")
                 args = []
-                if peek()[1] != ")":
+                if peek_op() != ")":
                     args.append(parse_or())
-                    while peek()[1] == ",":
+                    while peek_op() == ",":
                         consume(",")
                         args.append(parse_or())
                 consume(")")
+                if tok_val == "Math.round":
+                    return {"fn": "round", "args": args}
                 if "." in tok_val:
                     base_ident, m_name = tok_val.rsplit(".", 1)
                     return _apply_method(_ident_node(base_ident), m_name, args)
@@ -688,7 +710,7 @@ def parse_inline_expr(expr_text, path, prefer_condition=False):
 
 
 def parse_template_string(text, path):
-    if isinstance(text, str) and text.startswith("=") and not text.startswith("=="):
+    if isinstance(text, str) and text.startswith("=") and is_inline_expr_text(text):
         text = text[1:]
     pieces = []
     i, n = 0, len(text)

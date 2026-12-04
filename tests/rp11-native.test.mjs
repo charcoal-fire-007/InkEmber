@@ -15,6 +15,7 @@ const cli = fileURLToPath(new URL('../bin/axure-cli.mjs', import.meta.url));
 const spec = fileURLToPath(new URL('../examples/mobile-panel.rp1', import.meta.url));
 const filterSpec = fileURLToPath(new URL('./fixtures/conditional-kanban.rp1', import.meta.url));
 const rowVisibilitySpec = fileURLToPath(new URL('./fixtures/rp11-row-visibility.rp1', import.meta.url));
+const expressionsSpec = fileURLToPath(new URL('./fixtures/rp11-expressions.rp1', import.meta.url));
 
 function runCli(...args) {
   return spawnSync(process.execPath, [cli, ...args], {
@@ -85,6 +86,24 @@ test('RP 11 expression filters serialize their rule in Filter', {
   assert.ok(rules.length > 0);
   assert.ok(rules.every(rule => /^\[\[.+\]\]$/.test(rule)), JSON.stringify(rules));
   assert.ok(rules.some(rule => rule.includes('TargetItem.status')));
+});
+
+test('RP 11 writes the literal button label and typed expressions into the native records', {
+  skip: process.env.AXURE_BLANK_TEMPLATE_RP11 ? false : 'Set AXURE_BLANK_TEMPLATE_RP11 to a single-page RP 11 blank file',
+}, (t) => {
+  const work = mkdtempSync(join(tmpdir(), 'inkember-rp11-expressions-'));
+  t.after(() => rmSync(work, { recursive: true, force: true }));
+  const output = join(work, 'expressions.rp');
+  const result = runCli('gen', expressionsSpec, output, '--version', '11');
+  assert.equal(result.status, 0, result.stderr || result.stdout || result.error?.message);
+  assert.deepEqual(JSON.parse(result.stdout).rpBuilt.threeZeros, { danglingRefs: 0, sentinelSlotsNonZero: 0, problems: 0 });
+  const exprs = readRecords(readFileSync(output)).filter(r => r.className === 'Axure:Page')
+    .flatMap(r => [...parsePayload(r).objects.values()])
+    .filter(o => o.className === 'Axure:Expr:StringLiteral')
+    .map(o => field(o.body, 'value')?.text);
+  assert.ok(exprs.some(s => s?.includes('.trim()') && s?.includes('.replace(')));
+  assert.ok(exprs.some(s => s?.includes('Math.floor(')));
+  assert.ok(exprs.includes('= 合计'));
 });
 
 test('RP 11 repeater row visibility is immediate without changing normal page fades', {

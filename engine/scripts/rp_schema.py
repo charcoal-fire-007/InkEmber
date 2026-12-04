@@ -9,6 +9,7 @@ from rp_language import (
     OPTION_KINDS, STATE_STYLE_KEYS,
     CARD_CONTENT_KEYS, CARD_CONTENT_OPTIONS, BOX_TEXT_STYLE_KEYS, BOX_TEXT_CONTAINER_KEYS, NODE_SOURCE_ALIASES,
 )
+from rplang.functions import FUNCTIONS
 
 
 def language_schema():
@@ -42,7 +43,7 @@ def language_schema():
         obj({"variable": ident}, ["variable"]), obj({"widget": ref("reference")}, ["widget"]),
         obj({"item": ident}, ["item"]), obj({"caller": ident}, ["caller"]),
         obj({"op": {"enum": ["+", "-", "*", "/", "==", "!=", ">", "<", ">=", "<=", "&&", "||"]}, "left": ref("value"), "right": ref("value")}, ["op", "left", "right"]),
-        obj({"fn": {"enum": ["text", "number", "not", "lower", "upper", "length", "concat", "contains", "remove"]}, "args": array(ref("value"), 1)}, ["fn", "args"])]}
+        obj({"fn": {"enum": list(FUNCTIONS)}, "args": array(ref("value"), 1)}, ["fn", "args"])]}
     defs["value"] = either(ref("runtime"), ref("compileExpression"))
     runtime_object = {"allOf": [ref("runtime"), {"type": "object"}]}
     defs["booleanValue"] = either({"type": "boolean"}, {"type": "string", "pattern": "^(?:=(?!=)|\\[\\[)"}, ref("compileExpression"), runtime_object)

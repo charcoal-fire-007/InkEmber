@@ -1862,10 +1862,13 @@
                 "not",
                 "lower",
                 "upper",
+                "trim",
                 "length",
                 "concat",
                 "contains",
-                "remove"
+                "remove",
+                "replace",
+                "round"
               ]
             },
             "args": {

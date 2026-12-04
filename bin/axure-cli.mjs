@@ -111,7 +111,7 @@ switch (cmd) {
     runNode(join(ROOT, 'tools', 'clean-blank.mjs'), rest);
     break;
   case 'rp1':
-    need(rest[0], 'axure rp1 <check|inspect|simulate|decompile|...> ...');
+    need(rest[0], 'axure rp1 <capabilities|check|diagnose|inspect|simulate|decompile|...> ...');
     runPy([join(ENGINE, 'scripts', 'rp_language_cli.py'), ...rest]);
     break;
   case undefined: case 'help': case '--help': case '-h':
@@ -124,6 +124,7 @@ switch (cmd) {
     console.log('  axure read <file.rp> [--json]              读回校验（三零门禁）');
     console.log('  axure blank <in.rp> <out.rp> [pageName]    无 GUI 修复单页空白模板');
     console.log('  axure rp1 <subcommand> ...                 RP/1 语言工具');
+    console.log('  axure rp1 capabilities --topic functions  查询 RP/1 支持的表达式函数（JSON）');
     console.log('  axure <structural-command> ...             结构级改稿（下表）\n');
     runNode(join(ENGINE, 'bin', 'structural.mjs'), ['--help']);
     break;

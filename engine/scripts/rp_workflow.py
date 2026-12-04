@@ -2,6 +2,7 @@
 import copy
 import re
 from rp_language import Frontend, LanguageError, SHORTHAND_NODE_KINDS, _resolve_pointer, DEVICE_CANVAS_PRESETS, validate_source_tree, MAX_FONT_SIZE
+from rplang.functions import FUNCTIONS
 
 
 def _node_identity(node):
@@ -61,6 +62,8 @@ def contextualize(diagnostic, spec, spans=None, source_text=None):
             except (LanguageError, KeyError, IndexError, TypeError, ValueError):
                 pass
     hints = {
+        "E_EXPRESSION": "检查括号、引号与运算符；如果开头的等号是文字，可在 DSL 中写 \\=。",
+        "E_ARGUMENT": "按报错中的函数签名调整参数；用 axure rp1 capabilities --topic functions 查询类型。",
         "E_REFERENCE": "使用目标的逻辑 ID；嵌套元件使用完整 panel/state/widget 路径。",
         "E_TYPE": "检查该字段的期望类型；运行期文本数字须显式 number(...) 转换。",
         "E_NODE_TYPE": "从支持的元件类型中选择；先修类型，再检查该节点的字段。",
@@ -69,6 +72,10 @@ def contextualize(diagnostic, spec, spans=None, source_text=None):
         "E_PATCH_CONFLICT": "重新读取当前源码及 semanticHash，再决定是否重做补丁。",
     }
     out["nextAction"] = hints.get(code, "按源码位置修正后重新诊断；编译通过后仍需验证实际交互。")
+    if code == "E_FUNCTION":
+        signatures = [FUNCTIONS[n].signature(n) for n in out.get("suggestions", []) if n in FUNCTIONS]
+        out["nextAction"] = (f"检查是否应使用 {' / '.join(signatures)}。" if signatures else
+                             "用 axure rp1 capabilities --topic functions 查询支持的函数。")
     if code == "E_SIZE" and out.get("field") in {"fontSize", "size", "headerFontSize", "titleFontSize"}:
         out["nextAction"] = f"将字号设为大于 0 且不超过 {MAX_FONT_SIZE} 的数值。"
     if code == "E_SIZE" and out.get("field") == "letterSpacing":
@@ -117,14 +124,15 @@ def authoring_hints(spec, spans=None, source_text=None):
 
 
 def diagnose_spec(spec, max_diagnostics=20, spans=None, source_text=None):
-    """Collect independent node failures, suppress diagnostics caused by recovery stubs.
+    """Collect independent node, text-binding and action failures.
 
     Recovery is in a private deep copy only. Global/dependent semantic validation
-    remains fail-first, explicitly reported as incomplete when a node failed.
+    remains fail-first, explicitly reported as incomplete on errors.
     """
     class DiagnosticFrontend(Frontend):
         def __init__(self, source):
             self.issues = []
+            self.recovered_nodes = False
             super().__init__(source)
 
         def node(self, source, scope, env, path, stack=(), panel_depth=0):
@@ -132,11 +140,30 @@ def diagnose_spec(spec, max_diagnostics=20, spans=None, source_text=None):
                 return super().node(source, scope, env, path, stack, panel_depth)
             except LanguageError as error:
                 self.issues.append(error.diagnostic)
+                self.recovered_nodes = True
                 # A failed subtree is represented only so sibling nodes can be checked.
                 # No lowered output or successful result from this recovery run escapes.
                 nid = f"diagnostic_stub_{len(self.issues)}"
                 return super().node({"type": "box", "id": nid, "w": 1, "h": 1}, scope, env,
                                     path + "/diagnostic-stub", stack, panel_depth)
+
+        def binding_value(self, value, scope, path):
+            try:
+                return super().binding_value(value, scope, path)
+            except LanguageError as error:
+                if self.recovered_nodes and error.diagnostic["code"] == "E_REFERENCE":
+                    raise  # A missing node could be a cascade from a recovery stub.
+                self.issues.append(error.diagnostic)
+                return None
+
+        def action(self, action, scope, path):
+            try:
+                return super().action(action, scope, path)
+            except LanguageError as error:
+                if self.recovered_nodes and error.diagnostic["code"] in {"E_REFERENCE", "E_TARGET_TYPE"}:
+                    raise
+                self.issues.append(error.diagnostic)
+                return {"type": "wait", "ms": 0}  # Never leaves this diagnostic-only compile.
 
     frontend = None
     ir = None

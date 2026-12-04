@@ -9,7 +9,11 @@ RP/1 用一份严格 JSON 源码描述页面、组件、数据、状态和交互
 ## 从源码到原型
 
 ```sh
-# 仅检查：标准库即可，不需要字体、Pillow、Axure 或 GUI 权限
+# 语言能力与多处语义诊断：不需要 Pillow、Axure 或 GUI 权限
+bin/axure.cmd rp1 capabilities --topic functions
+bin/axure.cmd rp1 diagnose --spec examples/service-desk/workspace.rp1
+
+# 检查语义及渲染布局（布局检查需要 Pillow）
 bin/axure.cmd rp1 check --spec examples/service-desk/workspace.rp1
 
 # 编辑器补全与源码格式
@@ -129,10 +133,15 @@ node engine/scripts/proto.mjs build-rp --plan ./bundle/compile-plan.json --out .
 | `{"fn":"concat","args":[...,...]}` | 至少两个文本拼接 |
 | `{"fn":"contains","args":[文本,片段]}` | 是否包含字面片段，返回布尔 |
 | `{"fn":"remove","args":[文本,片段]}` | 删除首个字面片段，返回文本，不解释正则 |
+| `trim(@input)` | 去掉字符串首尾空白 |
+| `replace(@input, '-', '_')` | 替换全部匹配的片段；待查找的片段须是非空固定文本 |
+| `round(var.score)` | 就近取整，`.5` 向正无穷方向取整，例如 `2.5 → 3`、`-2.5 → -2` |
 
 结构化算术 AST 的 `+` 仅接受数字。文本表达式语法糖（如 `="前缀" + $n`）允许字符串拼接：任一操作数为 text 时编译为 `concat`，其他标量经 `text()` 转换；纯数字 `+` 仍为算术。显式显示库存可用 `{"fn":"text","args":[{"item":"qty"}]}`。常量除零在检查阶段拒绝；其他数值计算遵循 Axure 运行期数值行为。编译期参数表达式会先求值，再检查最终运行期类型。
 
 ### 文本刷新规则
+
+控件文案和设置文本动作中的 `=`、`= 合计` 会原样保留。`=var.total` 是表达式；要原样显示它，`.rp1` 文案写 `"\=var.total"`，嵌入 JSON 的动作或 JSON 源码写 `"\\=var.total"`。
 
 文本绑定按依赖顺序生成原生动作；前向引用可用，循环报 `E_BINDING_CYCLE`。
 

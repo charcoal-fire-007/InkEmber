@@ -323,7 +323,8 @@ def _parse_value(raw, line_no=1):
         return None
     if raw[0] in ('"', "{", "["):
         try:
-            return json.loads(raw)
+            # Accept the DSL shorthand "\=…" as well as the standard JSON escape "\\=…".
+            return json.loads('"\\\\=' + raw[3:] if raw.startswith('"\\=') else raw)
         except json.JSONDecodeError as e:
             raise _set_diag_span(LanguageError("E_DSL_SYNTAX", "/", f"Invalid literal at line {line_no}: {e.msg}"), line_no, e.colno)
     if re.fullmatch(r"-?\d+", raw):
@@ -466,6 +467,7 @@ def _parse_node_block(raw_lines, idx, base_indent, ptr_prefix, span_map):
             node["h"] = _parse_value(dims[1], line_no)
         elif ntok.startswith('"') and "text" not in node and "text" not in kvs:
             node["text"] = _parse_value(ntok, line_no)
+            span_map[f"{ptr_prefix}/text"] = span_map[ptr_prefix]
         elif kind == "use" and "(" in ntok and ntok.endswith(")") and not ntok.startswith(('"', "{", "[")):
             if ntok.startswith("("):
                 inner = ntok[1:-1].strip()
@@ -553,6 +555,8 @@ def _parse_node_block(raw_lines, idx, base_indent, ptr_prefix, span_map):
             else:
                 node[ev_sh] = ev_parsed
                 span_map[f"{ptr_prefix}/{ev_sh}"] = {"line": c_line_no, "column": c_indent + 1}
+                if ev_sh in EVENT_SHORTHANDS:
+                    span_map[f"{ptr_prefix}/on/{EVENT_SHORTHANDS[ev_sh]}"] = span_map[f"{ptr_prefix}/{ev_sh}"]
             idx += 1
         elif c_content.startswith((":col ", ":field ", ":item ", "item ", "- ")):
             tag, val_pos = _scan_token(c_content, 0, c_line_no)
@@ -944,7 +948,20 @@ def dsl_to_spec(dsl_text, return_spans=False):
                     page_obj.setdefault("bindings", []).append(_parse_kv_tail(c_cnt, 6, c_lno))
                     idx += 1
                 else:
-                    proot, idx = _parse_node_block(raw_lines, idx, c_ind, f"{p_ptr}/root", span_map)
+                    root_ptr = f"{p_ptr}/root"
+                    prev_root = page_obj.get("root")
+                    if prev_root is None:
+                        node_ptr = root_ptr
+                    elif prev_root.get("_auto_page_root"):
+                        node_ptr = f"{root_ptr}/children/{len(prev_root['children'])}"
+                    else:
+                        # The first root becomes child 0 once a page has multiple peers.
+                        for k in list(span_map):
+                            if k == root_ptr or k.startswith(root_ptr + "/"):
+                                span_map[root_ptr + "/children/0" + k[len(root_ptr):]] = span_map.pop(k)
+                        span_map[root_ptr] = span_map[p_ptr]
+                        node_ptr = root_ptr + "/children/1"
+                    proot, idx = _parse_node_block(raw_lines, idx, c_ind, node_ptr, span_map)
                     if "root" not in page_obj:
                         page_obj["root"] = proot
                     else:

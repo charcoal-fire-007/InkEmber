@@ -7,6 +7,8 @@ import hashlib
 import math
 import re
 import string
+from .core import is_inline_expr_text, unescape_literal_text
+from .functions import FUNCTIONS, evaluate, suggest_functions
 from .core import ACTION_PROPS, BOX_ALIGN_ALIASES, BOX_TEXT_CONTAINER_KEYS, BOX_TEXT_STYLE_KEYS, CARD_CONTENT_KEYS, CHECK_KINDS, COLOR_TOKENS, DEVICE_CANVAS_PRESETS, EVENTS, EVENT_SHORTHANDS, FORM_KINDS, GEOMETRY, INLINE_EXPR_HINT_RE, JUSTIFY_ALIASES, LanguageError, MACRO_ITEM_PROPS, MACRO_PROPS, MACRO_SLOTS, NODE_PROPS, NODE_SOURCE_ALIASES, OPTION_KINDS, SCALARS, SHORTHAND_NODE_KINDS, STATE_STYLE_KEYS, TEXT_ALIGN_ALIASES, THEMES, _estimate_visual_px, _resolve_pointer, are_when_asts_mutually_exclusive, expand_data_table_macro, expand_detail_card_macro, expand_form_card_macro, expand_kv_list_macro, expand_list_item_macro, expand_master_detail_macro, expand_nav_bar_macro, expand_phone_shell_macro, expand_progress_bar_macro, expand_searchable_list_macro, expand_stat_row_macro, expand_tab_bar_macro, expand_wizard_card_macro, fail, fields, ident, normalize_color_token, normalize_font_weight, normalize_panel_state_dict, normalize_panel_states_in_tree, parse_domain_type, parse_font_shorthand, parse_inline_expr, parse_template_string, ptr, sanitize_dingbats, validate_device, validate_font_size, validate_source_tree, validate_statecharts
 
 class Frontend:
@@ -200,11 +202,11 @@ class Frontend:
                 elif type(v) in (int, float) and math.isfinite(v):
                     raw_vars[k] = {"type": "number", "value": v}
                 elif type(v) is str:
-                    if v.strip().startswith("=") and not v.strip().startswith("=="):
+                    if v.strip().startswith("=") and is_inline_expr_text(v.strip()):
                         self.computed_vars[k] = {"compute": v.strip(), "pointer": ptr("/variables", k)}
                         raw_vars[k] = {"type": "number", "value": 0}
                     else:
-                        raw_vars[k] = {"type": "text", "value": sanitize_dingbats(v)}
+                        raw_vars[k] = {"type": "text", "value": sanitize_dingbats(unescape_literal_text(v))}
                 elif isinstance(v, dict):
                     if "type" in v:
                         st, _ = parse_domain_type(v["type"], ptr(ptr("/variables", k), "type"))
@@ -216,7 +218,7 @@ class Frontend:
                         v.setdefault("value", False if vtype == "boolean" else (0 if vtype == "number" else ""))
                         self.computed_vars[k] = {"compute": comp_spec, "type": vtype, "pointer": ptr("/variables", k)}
                     if isinstance(v.get("value"), str):
-                        v["value"] = sanitize_dingbats(v["value"])
+                        v["value"] = sanitize_dingbats(unescape_literal_text(v["value"]))
         raw_datasets = self.spec.get("datasets")
         if isinstance(raw_datasets, dict):
             models = self.spec.setdefault("models", {}) if isinstance(self.spec.get("models", {}), dict) else {}
@@ -1442,31 +1444,24 @@ class Frontend:
             if "fn" in node and isinstance(node.get("args"), list) and set(node.keys()) == {"fn", "args"}:
                 args = [self._fold_compile_ast(a, ptr(ptr(path, "args"), i)) for i, a in enumerate(node["args"])]
                 fn = node["fn"]
-                if all(type(a) in (str, int, float, bool) for a in args):
-                    if fn == "not" and len(args) == 1 and type(args[0]) is bool:
-                        return not args[0]
-                    if fn == "text" and len(args) == 1:
-                        return self._format_scalar(args[0])
-                    if fn == "lower" and len(args) == 1 and type(args[0]) is str:
-                        return args[0].lower()
-                    if fn == "upper" and len(args) == 1 and type(args[0]) is str:
-                        return args[0].upper()
-                    if fn == "length" and len(args) == 1 and type(args[0]) is str:
-                        return len(args[0].encode("utf-16-le")) // 2
-                    if fn == "contains" and len(args) == 2 and all(type(a) is str for a in args):
-                        return args[1] in args[0]
-                    if fn == "remove" and len(args) == 2 and all(type(a) is str for a in args):
-                        return args[0].replace(args[1], "", 1)
-                    if fn == "concat" and len(args) >= 2 and all(type(a) in (str, int, float, bool) for a in args):
-                        return "".join(self._format_scalar(a) for a in args)
+                sig = FUNCTIONS.get(fn) if isinstance(fn, str) else None
+                # Keep explicit numeric coercion at runtime as in earlier compilers.
+                if sig and fn != "number" and sig.accepts(len(args)):
+                    types = {str: "text", int: "number", float: "number", bool: "boolean"}
+                    if fn == "replace" and args[1] == "":
+                        self.require_replace_search({"kind": "literal", "value": ""}, ptr(ptr(path, "args"), 1))
+                    if all(type(arg) in types and sig.arg_type(i) in {"any", types[type(arg)]} for i, arg in enumerate(args)):
+                        return evaluate(fn, args)
                 return {"fn": fn, "args": args}
         return node
 
     def expression(self, value, env, path):
         if isinstance(value, str):
+            if value.startswith("\\="):
+                return value  # The final text consumer removes the escape, not intermediate passes.
             if "${" in value:
                 return self.expression(parse_template_string(value, path), env, path)
-            if (value.startswith("=") and not value.startswith("==")) or (value.startswith("[[") and value.endswith("]]")):
+            if is_inline_expr_text(value):
                 return self.expression(parse_inline_expr(value, path), env, path)
             if value.startswith("$") and len(value) > 1 and "." not in value:
                 vname = value[1:]
@@ -1855,8 +1850,12 @@ class Frontend:
             source = {**source, "fontSize": source["size"]}
         if "weight" in source and "fontWeight" not in source:
             source = {**source, "fontWeight": source["weight"]}
-        values = self.expression({k: ("" if k == "text" and runtime_text is not None else (eval_text if k == "text" else v)) for k, v in source.items()
-                                  if k not in {"children", "states", "on", "id", "name", "when", "size", "weight"}}, env, path)
+        values = self.expression({k: v for k, v in source.items()
+                                  if k not in {"children", "states", "on", "id", "name", "when", "size", "weight", "text"}}, env, path)
+        if "text" in source:
+            values["text"] = "" if runtime_text is not None else eval_text
+            if isinstance(values["text"], str):
+                values["text"] = unescape_literal_text(values["text"])
         if kind == "icon" and isinstance(values.get("icon"), str) and values["icon"].strip().lower() not in ICON_NAMES:
             fail("E_ICON_NAME", ptr(path, "icon"), f"Unknown built-in icon '{values['icon']}'",
                  suggestions=sorted(ICON_NAMES))
@@ -2121,11 +2120,16 @@ class Frontend:
                     self.symbols[logical]["productOrigin"] = copy.deepcopy(psym[best_prefix])
         return name
 
+    def binding_value(self, value, scope, path):
+        return self.runtime(value, scope, path, expected="text")
+
     def compile_bindings(self, by_id):
         bindings = []
         for logical, scope, value, path in self.value_bindings:
             symbol = self.symbols[logical]
-            ast = self.runtime(value, scope, path, expected="text")
+            ast = self.binding_value(value, scope, path)
+            if ast is None:  # Diagnostics can skip a failed binding and check its siblings.
+                continue
             variables, widgets = set(), set()
             def dependencies(node):
                 if node.get("kind") == "variable": variables.add(node["name"])
@@ -2299,24 +2303,7 @@ class Frontend:
             try: return operations[ast["op"]]()
             except ZeroDivisionError: return 0
         args = [self._eval_static_ast(a, row_override) for a in ast["args"]]
-        fn = ast["fn"]
-        if fn == "text": return str(args[0]).lower() if type(args[0]) is bool else str(int(args[0])) if type(args[0]) is float and args[0].is_integer() else str(args[0])
-        if fn == "concat": return "".join(self._format_scalar(a) if type(a) in (str, int, float, bool) else str(a) for a in args)
-        if fn == "lower": return args[0].lower()
-        if fn == "upper": return args[0].upper()
-        if fn == "length": return len(args[0].encode("utf-16-le")) // 2
-        if fn == "contains": return args[1] in args[0]
-        if fn == "remove": return args[0].replace(args[1], "", 1)
-        if fn == "not": return not args[0]
-        if fn == "number":
-            if type(args[0]) in (int, float): return args[0]
-            value = args[0].strip()
-            if re.fullmatch(r"0[xX][0-9a-fA-F]+|0[bB][01]+|0[oO][0-7]+", value):
-                return int(value, 0)
-            try:
-                number = float(value) if value else 0
-                return 0 if math.isnan(number) else number
-            except ValueError: return 0
+        return evaluate(ast["fn"], args)
 
     def prepare_computed_vars(self):
         self.compiled_aggregates = []
@@ -2815,14 +2802,21 @@ class Frontend:
         matches = [(key, data) for key, data in self.repeaters.items() if scope == key + "/item" or scope.startswith(key + "/item/")]
         return max(matches, key=lambda x: len(x[0])) if matches else (None, None)
 
+    @staticmethod
+    def require_replace_search(search, path):
+        # An empty search can stall the Axure preview runtime. Do not emit a dynamic search
+        # until the native backend can reliably guard it at execution time.
+        if search["kind"] != "literal" or not search["value"]:
+            fail("E_ARGUMENT", path, "replace(text, from, to) requires a nonempty literal search string for 'from'")
+
     def runtime(self, value, scope, path, expected=None, row=None):
         if isinstance(value, str):
-            if "${" in value:
+            if value.startswith("\\="):
+                value = unescape_literal_text(value)
+            elif "${" in value:
                 parsed = self.expression(parse_template_string(value, path), {}, path)
                 return self.runtime(parsed, scope, path, expected=expected, row=row)
-            if (value.startswith("=") and not value.startswith("==")) or (
-                value.startswith("[[") and value.endswith("]]")
-            ) or (
+            elif is_inline_expr_text(value) or (
                 expected in ("boolean", "number") and INLINE_EXPR_HINT_RE.search(value)
             ):
                 parsed = self.expression(parse_inline_expr(value, path), {}, path)
@@ -2955,16 +2949,25 @@ class Frontend:
                 fields(value, {"fn", "args"}, path)
                 fn, args = value["fn"], value.get("args")
                 self.typecheck(fn, "text", ptr(path, "fn"))
-                signatures = {"text": (None, "text"), "number": (None, "number"), "not": ("boolean", "boolean"),
-                              "lower": ("text", "text"), "upper": ("text", "text"), "length": ("text", "number"),
-                              "contains": ("text", "boolean"), "remove": ("text", "text")}
-                arity = {"contains": 2, "remove": 2}.get(fn, 1)
-                if not isinstance(args, list) or (fn == "concat" and len(args) < 2) or (fn != "concat" and len(args) != arity):
-                    fail("E_ARGUMENT", path, f"concat needs at least two values; {fn} needs {arity}")
-                if fn != "concat" and fn not in signatures:
-                    fail("E_FUNCTION", path, f"Unknown runtime function '{fn}'")
-                arg_type, typ = (None, "text") if fn == "concat" else signatures[fn]
-                compiled = [self.runtime(v, scope, ptr(ptr(path, "args"), i), expected=arg_type, row=row) for i, v in enumerate(args)]
+                sig = FUNCTIONS.get(fn)
+                if sig is None:
+                    suggestions = suggest_functions(fn)
+                    hint = f"; did you mean {', '.join(suggestions)}?" if suggestions else ""
+                    fail("E_FUNCTION", path, f"Unknown runtime function '{fn}'{hint}", suggestions=suggestions)
+                if not isinstance(args, list) or not sig.accepts(len(args)):
+                    got = len(args) if isinstance(args, list) else "non-array args"
+                    fail("E_ARGUMENT", path, f"Function '{fn}' expects {sig.signature(fn)}; got {got}")
+                typ = sig.return_type
+                compiled = []
+                for i, v in enumerate(args):
+                    arg_type = sig.arg_type(i)
+                    ap = ptr(ptr(path, "args"), i)
+                    ast = self.runtime(v, scope, ap, expected=None if arg_type in {"any", "text|number"} else arg_type, row=row)
+                    if arg_type == "text|number" and ast["valueType"] not in {"text", "number"}:
+                        fail("E_TYPE", ap, "Expected text or number")
+                    compiled.append(ast)
+                if fn == "replace":
+                    self.require_replace_search(compiled[1], ptr(ptr(path, "args"), 1))
                 if fn == "concat":
                     coerced = []
                     for c in compiled:
@@ -2975,8 +2978,6 @@ class Frontend:
                         else:
                             coerced.append({"kind": "call", "fn": "text", "args": [c], "valueType": "text"})
                     compiled = coerced
-                if fn == "number" and compiled[0]["valueType"] not in {"text", "number"}:
-                    fail("E_TYPE", ptr(path, "args"), "number requires text or number")
                 out = {"kind": "call", "fn": fn, "args": compiled, "valueType": typ}
             else:
                 fail("E_EXPRESSION", path, "Expected variable, widget, item, op or fn")
@@ -3276,10 +3277,7 @@ class Frontend:
                     fail("E_OPTIONS", ptr(path, key), "Selected option must exist on the target")
         if kind == "set-text":
             raw_act_text = action.get("text")
-            if isinstance(raw_act_text, str) and (
-                (raw_act_text.startswith("=") and not raw_act_text.startswith("=="))
-                or (raw_act_text.startswith("[[") and raw_act_text.endswith("]]"))
-            ):
+            if isinstance(raw_act_text, str) and is_inline_expr_text(raw_act_text):
                 raw_act_text = {"_coerce_text": raw_act_text}
             value = self.runtime(raw_act_text, scope, ptr(path, "text"), expected="text")
             if value["kind"] != "literal": out["runtime"] = value

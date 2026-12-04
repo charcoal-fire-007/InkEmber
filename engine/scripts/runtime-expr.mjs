@@ -101,9 +101,13 @@ export function nativeRuntimeValue(ast, ctx, { targetRows = false } = {}) {
         case 'concat': return `((${a}).toString().concat(${args.slice(1).join(',')}))`;
         case 'lower': return `(${a}).toLowerCase()`;
         case 'upper': return `(${a}).toUpperCase()`;
+        case 'trim': return `(${a}).trim()`;
         case 'length': return `(${a}).length`;
         case 'contains': return `((${a}).indexOf(${args[1]})>=0)`;
         case 'remove': return `(${a}).replace(${args[1]},"")`;
+        case 'replace': return `(${a}).replace(${args[1]},${args[2]})`;
+        // The RP 11 preview parser supports Math.floor, but not Math.round.
+        case 'round': return `Math.floor(((${a})*1)+0.5)`;
         default: throw new Error(`Unknown runtime function ${node.fn}`);
       }
     }

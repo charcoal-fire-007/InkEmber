@@ -12,6 +12,8 @@ from rp_language import (
     simulate_spec, patch_spec, auto_heal_spec, validate_source_tree,
 )
 from rp_schema import language_schema
+from rplang.core import ACTION_PROPS, NODE_PROPS, SHORTHAND_NODE_KINDS
+from rplang.functions import FUNCTIONS
 
 
 from rp_dsl import dsl_to_spec, spec_to_dsl, format_dsl, preserve_rp1_comments
@@ -127,11 +129,40 @@ def validate_steps(steps):
     return steps
 
 
+def capabilities(topic):
+    result = {"ok": True, "language": "rp/1", "topic": topic, "nativeTargets": [9, 11],
+              "scope": "RP/1 source vocabulary, not the full Axure widget library or a preview guarantee"}
+    if topic in ("all", "functions"):
+        result["functions"] = [
+            {"name": name, "signature": sig.signature(name), "argTypes": sig.arg_types,
+             "returnType": sig.return_type, "minArgs": len(sig.params),
+             "maxArgs": None if sig.variadic else len(sig.params)}
+            for name, sig in FUNCTIONS.items()
+        ]
+        result["functionNotes"] = {"replace": "Replaces all occurrences. 'from' must be a nonempty literal string (Axure preview constraint)."}
+    if topic in ("all", "syntax"):
+        result["syntax"] = {
+            "inlineExpression": "=trim(@name_input)", "interpolation": "合计：${var.total}",
+            "literalText": ["=", "= 合计"], "forceLiteralPrefix": "\\=",
+            "syntaxGuide": "engine/references/rp-language.md",
+        }
+    if topic in ("all", "widgets"):
+        result["nodeTypes"] = sorted(NODE_PROPS)
+        result["shorthandNodeTypes"] = sorted(SHORTHAND_NODE_KINDS)
+        result["actions"] = sorted(ACTION_PROPS)
+        result["events"] = EVENTS
+    return result
+
+
 def parse_args():
     parser = LanguageParser(description="RP/1 language tools; inspect/explore/simulate are reference-model tools, not native behavior proof")
     commands = parser.add_subparsers(dest="command", required=True, parser_class=LanguageParser)
-    for name in ("check", "diagnose", "binding", "auto-heal", "format", "schema", "explore", "inspect", "explain", "complete", "simulate", "patch", "dsl-to-json", "json-to-dsl", "dsl-format", "decompile", "lift-rp"):
+    for name in ("capabilities", "check", "diagnose", "binding", "auto-heal", "format", "schema", "explore", "inspect", "explain", "complete", "simulate", "patch", "dsl-to-json", "json-to-dsl", "dsl-format", "decompile", "lift-rp"):
         command = commands.add_parser(name)
+        if name == "capabilities":
+            command.add_argument("--topic", choices=("all", "functions", "syntax", "widgets"), default="all")
+            command.add_argument("--out", "-o", help="New output file")
+            continue
         if name == "decompile":
             command.add_argument("--rp", required=False, help="Binary .rp file to decompile into .rp1 / JSON AST")
             command.add_argument("rp_pos", nargs="?", help="Optional positional binary .rp file")
@@ -173,7 +204,7 @@ def parse_args():
             parsed.rp = parsed.rp_pos
         if not getattr(parsed, "rp", None):
             raise LanguageError("E_CLI", "/arguments", "the following arguments are required: --rp")
-    elif parsed.command not in ("schema", "lift-rp"):
+    elif parsed.command not in ("capabilities", "schema", "lift-rp"):
         if not getattr(parsed, "spec", None) and getattr(parsed, "spec_pos", None):
             parsed.spec = parsed.spec_pos
         if not getattr(parsed, "spec", None):
@@ -192,6 +223,8 @@ def main():
     args = parse_args()
     if args.command == "schema":
         result = language_schema()
+    elif args.command == "capabilities":
+        result = capabilities(args.topic)
     elif args.command == "decompile":
         if getattr(args, "out", None) and not (str(args.out).endswith(".rp1") or str(args.out).endswith(".json")):
             raise LanguageError("E_CLI", "/arguments/out", f"Unsupported output extension for decompile: {args.out} (expected .rp1 or .json)")
@@ -318,7 +351,7 @@ def main():
                 "rounds": healed["rounds"],
                 "appliedPatches": healed["appliedPatches"],
                 "language": "rp/1",
-                "target": 9,
+                "target": ir["target"],
                 "irVersion": ir["irVersion"],
                 "pages": len(ir["pages"]),
                 "symbols": len(ir["symbols"]),
@@ -359,7 +392,7 @@ def main():
                     "aesthetic_ok": aesthetic_ok,
                     "warnings": warnings,
                     "language": "rp/1",
-                    "target": 9,
+                    "target": ir["target"],
                     "irVersion": ir["irVersion"],
                     "pages": len(ir["pages"]),
                     "symbols": len(ir["symbols"]),
