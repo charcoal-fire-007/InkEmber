@@ -40,11 +40,24 @@ AI 负责把需求写成 `.rp1`，砚把它生成 Axure 能打开的 `.rp`。你
   <p><img src="docs/images/skills-community-interactions.png" alt="Axure 编辑器截图局部：搜索框聚焦和失焦时切换提示，点击知道了隐藏提示"></p>
 </details>
 
-### FORMA Audio · 耳机商品详情
+### LibTV · AI 创作首页
 
-[![左：Field 01 商品页；右：规格、价格、颜色选择和购买按钮的元件边界](docs/images/case-field01.jpg)](docs/images/case-field01.jpg)
+**官网截图 · 参考画面**
 
-想换一款耳机，不必重画商品页：替换主图，调整价格和规格，保留配色与库存之间的联动。主图和购物袋使用动态面板。[设计与图片来源](examples/forma-audio/) · [示例源码](examples/forma-audio/product.rp1) · [完整商品图](docs/images/forma-field-01.jpg)
+[![LibTV 官网首屏：侧栏、画布创作入口、九个工具入口和五张上新卡片](docs/images/libtv-reference.webp)](docs/images/libtv-reference.webp)
+
+**Axure RP 11 · 同尺寸原型预览**
+
+[![同一布局的 Axure 浏览器预览：输入框、工具名称、卡片标题和标签是原生元件](docs/images/libtv-preview.webp)](docs/images/libtv-preview.webp)
+
+两张图均为 1440 × 900。以「手机出大片挑战赛」为例：封面可以换图，下面的标题和「进行中」标签可以分别编辑。点击画布区的「+」会聚焦创作提示框；它和右下的搜索框都能输入文字，但不调用 LibTV 的生成或搜索服务。[参考网站](https://www.liblib.tv/) · [下载可编辑原型、源码和素材（ZIP）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/libtv-home-rp11.zip)
+
+<details>
+<summary>看元件拆分：创作提示栏与上新卡片</summary>
+
+![根据原生 RP 元件坐标标注的局部图：输入框、图标、卡片封面、标题和标签各自独立](docs/images/libtv-widgets.png)
+
+</details>
 
 ### 栈务 · 门店工单队列
 
