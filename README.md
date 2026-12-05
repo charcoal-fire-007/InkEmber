@@ -46,9 +46,9 @@ AI 负责把需求写成 `.rp1`，砚把它生成 Axure 能打开的 `.rp`。你
 
 [![LibTV 官网首屏：侧栏、画布创作入口、九个工具入口和五张上新卡片](docs/images/libtv-reference.webp)](docs/images/libtv-reference.webp)
 
-**Axure RP 11 · 同尺寸原型预览**
+**Axure RP 11 编辑画布 · 蓝框是元件边界，黄色闪电表示交互**
 
-[![同一布局的 Axure 浏览器预览：输入框、工具名称、卡片标题和标签是原生元件](docs/images/libtv-preview.webp)](docs/images/libtv-preview.webp)
+[![LibTV 整页编辑画布实拍：导航图标、输入框、海报和标题各有独立蓝框，加号和提示框旁可见黄色交互闪电](docs/images/libtv-editor.webp)](docs/images/libtv-editor.webp)
 
 两张图均为 1440 × 900。以「手机出大片挑战赛」为例：封面可以换图，下面的标题和「进行中」标签可以分别编辑。点击画布区的「+」会聚焦创作提示框；它和右下的搜索框都能输入文字，但不调用 LibTV 的生成或搜索服务。[参考网站](https://www.liblib.tv/) · [下载可编辑原型、源码和素材（ZIP）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/libtv-home-rp11.zip)
 
