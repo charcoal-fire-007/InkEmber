@@ -4,7 +4,7 @@
 
 > 「用砚帮我做一个会议室预约的 Axure 原型：能选时间、提交预约并看到确认，做好后打开预览。」
 
-[![输入需求并发送 → 生成会议室预约原型 → 点预览并提交预约 → 回到 Axure 看元件蓝框、改标题 → 再点预览看结果](docs/images/inkember-demo.gif)](https://raw.githubusercontent.com/charcoal-fire-007/InkEmber/main/docs/media/meeting-room-workflow.mp4)
+[![在 Codex 聊天框输入需求并发送 → 生成会议室预约原型 → 点预览并提交预约 → 回到 Axure 看元件蓝框、改标题 → 再点预览看结果](docs/images/inkember-demo.gif)](https://raw.githubusercontent.com/charcoal-fire-007/InkEmber/main/docs/media/meeting-room-workflow.mp4)
 
 [看完整演示 · 36 秒（MP4）](docs/media/meeting-room-workflow.mp4) · [下载片中原型（RP 11 文件和源码）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/meeting-room-rp11.zip) · [跳到快速开始](#快速开始)
 
