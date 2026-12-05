@@ -2,9 +2,13 @@
 
 ## 一句话让 AI 生成可编辑的 Axure 原型
 
-![Codex 提出需求，砚生成 RP 11，浏览器验证预约，在 Axure 改标题并查看按钮交互](docs/images/inkember-demo.gif)
+> 「请照这张魔搭 Skills 首页截图，用砚做成可编辑的 Axure 原型。卡片标题要能单独改，搜索框要能输入；这次也请打开预览。」
 
-AI 调用砚生成 `.rp`、按需打开预览，文字、按钮和交互都能在 Axure 里继续改。
+[![从 Codex 提出需求，到原生 Axure 文件：在编辑器里改横幅标题，回到预览输入 Agent、关闭提示](docs/images/inkember-demo.gif)](https://raw.githubusercontent.com/charcoal-fire-007/InkEmber/main/docs/media/skills-workflow.mp4)
+
+[31 秒高清演示（MP4）](docs/media/skills-workflow.mp4) · [下载片中原型（含 RP 11 文件、源码和素材）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/skills-community-editable.zip) · [跳到快速开始](#快速开始)
+
+AI 负责把需求写成 `.rp1`，砚把它生成 Axure 能打开的 `.rp`。你可以从截图开始，也可以直接描述页面；只在你要求时打开预览。
 
 <details>
 <summary>展开看提示词示例</summary>
@@ -19,58 +23,34 @@ AI 调用砚生成 `.rp`、按需打开预览，文字、按钮和交互都能�
 
 ## 效果展示
 
-### 桌面 Web · Skills 社区 — 高保真原型
+### 魔搭 Skills · 从截图到可编辑页面
 
-[![Skills 社区首页：导航、横幅、搜索和技能卡片](docs/images/skills-community-preview.png)](docs/images/skills-community-preview.png)
+[![左：可编辑文件的真实浏览器预览；右：Axure 画布上同一块横幅的元件边界](docs/images/case-skills.jpg)](docs/images/case-skills.jpg)
 
-**编辑结构 · Axure RP 11 实拍**
-
-[![Skills 社区可编辑版：蓝框标出独立元件，黄色闪电标出已有交互](docs/images/skills-community-editor.png)](docs/images/skills-community-editor.png)
-
-文字、卡片和搜索框可单独编辑，Logo 和装饰图可替换。重建版字体与还原图略有差异。
-
-[下载可编辑 `.rp`（ZIP）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/skills-community-editable.zip) · 解压后用 Axure RP 11 打开 · 参考 [ModelScope Skills 中心](https://modelscope.cn/)
+参考 [ModelScope Skills 中心](https://www.modelscope.cn/skills) 的首页截图重建，左上角换成了砚的标识。演示用已有示例源码重新生成 `.rp`；下载包保留改标题前的版本。九张卡片的标题都是独立元件，搜索框可以输入，但没有连接魔搭的搜索服务；装饰图和品牌图仍是图片。[完整预览图](docs/images/skills-community-preview.png) · [整页元件边界](docs/images/skills-community-editor.png)
 
 <details open>
   <summary>放大看黄色闪电：搜索提示、点击关闭</summary>
   <p><img src="docs/images/skills-community-interactions.png" alt="Axure 编辑器截图局部：搜索框聚焦和失焦时切换提示，点击知道了隐藏提示"></p>
 </details>
 
-### 桌面 Web · FORMA Audio Field 01
+### FORMA Audio · 耳机商品详情
 
-<table>
-  <tr><th width="50%">原型效果 · 商品详情</th><th width="50%">编辑结构 · 图册、规格与按钮</th></tr>
-  <tr>
-    <td><a href="docs/images/forma-field-01.jpg"><img src="docs/images/forma-field-01.jpg" width="800" alt="FORMA Audio Field 01 耳机详情成品，编译器渲染"></a></td>
-    <td><a href="docs/images/forma-field-01-widgets.png"><img src="docs/images/forma-field-01-widgets.png" width="800" alt="耳机详情元件边界：主图动态面板、独立价格和规格文本，以及带交互的购买按钮"></a></td>
-  </tr>
-</table>
+[![左：Field 01 商品页；右：规格、价格、颜色选择和购买按钮的元件边界](docs/images/case-field01.jpg)](docs/images/case-field01.jpg)
 
-主图和购物袋是动态面板，价格与规格可编辑，配色联动主图和库存。[示例源码](examples/forma-audio/product.rp1)
+想换一款耳机，不必重画商品页：替换主图，调整价格和规格，保留配色与库存之间的联动。主图和购物袋使用动态面板。[设计与图片来源](examples/forma-audio/) · [示例源码](examples/forma-audio/product.rp1) · [完整商品图](docs/images/forma-field-01.jpg)
 
-### 桌面 Web · 门店运维台
+### 栈务 · 门店工单队列
 
-<table>
-  <tr><th width="50%">原型效果 · 工单队列</th><th width="50%">编辑结构 · 中继器与原生输入框</th></tr>
-  <tr>
-    <td><a href="docs/images/service-desk-queue.png"><img src="docs/images/service-desk-queue.png" width="680" alt="门店运维台工单队列，Axure RP 11 浏览器预览"></a></td>
-    <td><a href="docs/images/service-desk-widgets.png"><img src="docs/images/service-desk-widgets.png" width="680" alt="工单队列元件边界：侧栏筛选、搜索输入框、原生中继器与首行模板"></a></td>
-  </tr>
-</table>
+[![左：一张维修工单及其详情；右：筛选区和中继器行模板的元件边界](docs/images/case-service.jpg)](docs/images/case-service.jpg)
 
-原生中继器复用工单行模板，支持筛选和详情交互。[示例源码](examples/service-desk/workspace.rp1) · [分派面板截图](docs/images/service-desk-assign.png)
+值班人员要在同一个队列里找出待处理工单、查看故障说明、分派负责人。这里的多行不是复制粘贴的矩形：改一次中继器行模板，整张队列复用它。[示例源码](examples/service-desk/workspace.rp1) · [分派面板](docs/images/service-desk-assign.png)
 
 ### 移动端 · 周末轻徒步
 
-<table>
-  <tr><th width="50%">原型效果 · 路线概览</th><th width="50%">编辑结构 · 地图、页签与收藏</th></tr>
-  <tr>
-    <td align="center"><a href="docs/images/trail-mobile-preview.png"><img src="docs/images/trail-mobile-preview.png" width="260" alt="移动端徒步原型默认态，Axure RP 11 浏览器预览"></a></td>
-    <td align="center"><a href="docs/images/trail-mobile-widgets.png"><img src="docs/images/trail-mobile-widgets.png" width="260" alt="徒步页元件边界：独立地图、标题、数据、动态面板及带闪电的页签和收藏按钮"></a></td>
-  </tr>
-</table>
+[![左：路线收藏前后的两种状态；右：路线数据和页签的元件边界](docs/images/case-trail.jpg)](docs/images/case-trail.jpg)
 
-地图可替换，页签切换动态面板，收藏按钮可切换状态。[收藏后截图](docs/images/trail-mobile-saved.png) · [动态面板入门](examples/mobile-panel.rp1)
+路线地图是一张可替换的图；里程、耗时、爬升是文字，页签和收藏按钮可以切换状态。[手机预览大图](docs/images/trail-mobile-preview.png) · [完整元件边界](docs/images/trail-mobile-widgets.png) · [动态面板入门](examples/mobile-panel.rp1)
 
 ## 快速开始
 

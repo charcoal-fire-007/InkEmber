@@ -12,4 +12,4 @@
 
 FORMA Audio 商品照片不适用源码的 MIT 许可，详情见[示例素材署名](examples/forma-audio/README.md#参考和图片许可)。
 
-Skills 社区展示图与可编辑示例参考 [ModelScope Skills 中心](https://modelscope.cn/)。示例保留的界面图形及第三方品牌标识不适用仓库源码的 MIT 许可；权利归各自权利人，示例与 ModelScope 官方无隶属关系。
+Skills 社区展示图、演示视频中的参考截图与可编辑示例来自对 [ModelScope Skills 中心](https://www.modelscope.cn/skills) 的独立界面重建。原网站截图、示例保留的界面图形以及第三方品牌标识不适用仓库源码的 MIT 许可；权利归各自权利人，示例与 ModelScope 官方无隶属关系。
