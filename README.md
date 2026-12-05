@@ -2,11 +2,11 @@
 
 ## 一句话让 AI 生成可编辑的 Axure 原型
 
-> 「请照这张魔搭 Skills 首页截图，用砚做成可编辑的 Axure 原型。卡片标题要能单独改，搜索框要能输入；这次也请打开预览。」
+> 「用砚帮我做一个会议室预约的 Axure 原型：能选时间、提交预约并看到确认，做好后打开预览。」
 
-[![从 Codex 提出需求，到原生 Axure 文件：在编辑器里改横幅标题，回到预览输入 Agent、关闭提示](docs/images/inkember-demo.gif)](https://raw.githubusercontent.com/charcoal-fire-007/InkEmber/main/docs/media/skills-workflow.mp4)
+[![输入需求并发送 → 生成会议室预约原型 → 点预览并提交预约 → 回到 Axure 看元件蓝框、改标题 → 再点预览看结果](docs/images/inkember-demo.gif)](https://raw.githubusercontent.com/charcoal-fire-007/InkEmber/main/docs/media/meeting-room-workflow.mp4)
 
-[31 秒高清演示（MP4）](docs/media/skills-workflow.mp4) · [下载片中原型（含 RP 11 文件、源码和素材）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/skills-community-editable.zip) · [跳到快速开始](#快速开始)
+[看完整演示 · 36 秒（MP4）](docs/media/meeting-room-workflow.mp4) · [下载片中原型（RP 11 文件和源码）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/meeting-room-rp11.zip) · [跳到快速开始](#快速开始)
 
 AI 负责把需求写成 `.rp1`，砚把它生成 Axure 能打开的 `.rp`。你可以从截图开始，也可以直接描述页面；只在你要求时打开预览。
 
@@ -33,7 +33,7 @@ AI 负责把需求写成 `.rp1`，砚把它生成 Axure 能打开的 `.rp`。你
 
 [![同一页面在 Axure 中的元件边界：蓝框标出独立元件，黄色闪电标出交互](docs/images/skills-community-editor.png)](docs/images/skills-community-editor.png)
 
-参考 [ModelScope Skills 中心](https://www.modelscope.cn/skills) 的首页截图重建，左上角换成了砚的标识。演示用已有示例源码重新生成 `.rp`；下载包保留改标题前的版本。九张卡片的标题都是独立元件，搜索框可以输入，但没有连接魔搭的搜索服务；装饰图和品牌图仍是图片。
+参考 [ModelScope Skills 中心](https://www.modelscope.cn/skills) 的首页截图重建，左上角换成了砚的标识。演示用已有示例源码重新生成 `.rp`；[下载这个原型（含源码和素材）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/skills-community-editable.zip)，或看[魔搭示例演示](docs/media/skills-workflow.mp4)。九张卡片的标题都是独立元件，搜索框可以输入，但没有连接魔搭的搜索服务；装饰图和品牌图仍是图片。
 
 <details open>
   <summary>放大看黄色闪电：搜索提示、点击关闭</summary>
