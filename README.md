@@ -25,9 +25,15 @@ AI 负责把需求写成 `.rp1`，砚把它生成 Axure 能打开的 `.rp`。你
 
 ### 魔搭 Skills · 从截图到可编辑页面
 
-[![左：可编辑文件的真实浏览器预览；右：Axure 画布上同一块横幅的元件边界](docs/images/case-skills.jpg)](docs/images/case-skills.jpg)
+**原型效果 · 浏览器预览**
 
-参考 [ModelScope Skills 中心](https://www.modelscope.cn/skills) 的首页截图重建，左上角换成了砚的标识。演示用已有示例源码重新生成 `.rp`；下载包保留改标题前的版本。九张卡片的标题都是独立元件，搜索框可以输入，但没有连接魔搭的搜索服务；装饰图和品牌图仍是图片。[完整预览图](docs/images/skills-community-preview.png) · [整页元件边界](docs/images/skills-community-editor.png)
+[![魔搭 Skills 整页原型：导航、横幅、搜索框和九张技能卡片](docs/images/skills-community-preview.png)](docs/images/skills-community-preview.png)
+
+**编辑结构 · Axure RP 11 实拍**
+
+[![同一页面在 Axure 中的元件边界：蓝框标出独立元件，黄色闪电标出交互](docs/images/skills-community-editor.png)](docs/images/skills-community-editor.png)
+
+参考 [ModelScope Skills 中心](https://www.modelscope.cn/skills) 的首页截图重建，左上角换成了砚的标识。演示用已有示例源码重新生成 `.rp`；下载包保留改标题前的版本。九张卡片的标题都是独立元件，搜索框可以输入，但没有连接魔搭的搜索服务；装饰图和品牌图仍是图片。
 
 <details open>
   <summary>放大看黄色闪电：搜索提示、点击关闭</summary>
