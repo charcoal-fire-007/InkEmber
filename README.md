@@ -61,19 +61,12 @@ AI 负责把需求写成 `.rp1`，砚把它生成 Axure 能打开的 `.rp`。你
 
 ### 移动端 · 周末轻徒步
 
-**收藏前 → 收藏后**：底部按钮从「收藏这条路线」变为「已收藏 · 点击取消」。
+同一张路线页：第一张是原型效果，第二张用蓝框标出可编辑元件，用黄色闪电标出交互。
 
 <p>
-  <a href="docs/images/trail-mobile-preview.png"><img src="docs/images/trail-mobile-preview.png" width="402" alt="收藏前：路线概览，底部按钮为「收藏这条路线」"></a>
-  <a href="docs/images/trail-mobile-saved.png"><img src="docs/images/trail-mobile-saved.png" width="402" alt="收藏后：出发准备，底部按钮为「已收藏 · 点击取消」"></a>
+  <a href="docs/images/trail-mobile-preview.png"><img src="docs/images/trail-mobile-preview.png" width="402" alt="原型效果：从九溪走到龙井的路线概览"></a>
+  <a href="docs/images/trail-mobile-widgets.png"><img src="docs/images/trail-mobile-widgets.png" width="402" alt="同页元件框线：地图、路线数据、页签和收藏按钮"></a>
 </p>
-
-<details>
-<summary>看元件边界：地图、路线数据、页签和收藏按钮</summary>
-
-[![地图、里程、耗时和爬升各有独立边界；页签和收藏按钮带有交互标记](docs/images/trail-mobile-widgets.png)](docs/images/trail-mobile-widgets.png)
-
-</details>
 
 [动态面板入门](examples/mobile-panel.rp1)
 
