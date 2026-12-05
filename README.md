@@ -59,17 +59,23 @@ AI 负责把需求写成 `.rp1`，砚把它生成 Axure 能打开的 `.rp`。你
 
 </details>
 
-### 栈务 · 门店工单队列
-
-[![左：一张维修工单及其详情；右：筛选区和中继器行模板的元件边界](docs/images/case-service.jpg)](docs/images/case-service.jpg)
-
-值班人员要在同一个队列里找出待处理工单、查看故障说明、分派负责人。这里的多行不是复制粘贴的矩形：改一次中继器行模板，整张队列复用它。[示例源码](examples/service-desk/workspace.rp1) · [分派面板](docs/images/service-desk-assign.png)
-
 ### 移动端 · 周末轻徒步
 
-[![左：路线收藏前后的两种状态；右：路线数据和页签的元件边界](docs/images/case-trail.jpg)](docs/images/case-trail.jpg)
+**收藏前 → 收藏后**：底部按钮从「收藏这条路线」变为「已收藏 · 点击取消」。
 
-路线地图是一张可替换的图；里程、耗时、爬升是文字，页签和收藏按钮可以切换状态。[手机预览大图](docs/images/trail-mobile-preview.png) · [完整元件边界](docs/images/trail-mobile-widgets.png) · [动态面板入门](examples/mobile-panel.rp1)
+<p>
+  <a href="docs/images/trail-mobile-preview.png"><img src="docs/images/trail-mobile-preview.png" width="402" alt="收藏前：路线概览，底部按钮为「收藏这条路线」"></a>
+  <a href="docs/images/trail-mobile-saved.png"><img src="docs/images/trail-mobile-saved.png" width="402" alt="收藏后：出发准备，底部按钮为「已收藏 · 点击取消」"></a>
+</p>
+
+<details>
+<summary>看元件边界：地图、路线数据、页签和收藏按钮</summary>
+
+[![地图、里程、耗时和爬升各有独立边界；页签和收藏按钮带有交互标记](docs/images/trail-mobile-widgets.png)](docs/images/trail-mobile-widgets.png)
+
+</details>
+
+[动态面板入门](examples/mobile-panel.rp1)
 
 ## 快速开始
 
