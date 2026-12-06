@@ -8,7 +8,7 @@
 
 [看完整演示 · 36 秒（MP4）](docs/media/meeting-room-workflow.mp4) · [下载片中原型（RP 11 文件和源码）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/meeting-room-rp11.zip) · [跳到快速开始](#快速开始)
 
-AI 负责把需求写成 `.rp1`，砚把它生成 Axure 能打开的 `.rp`。你可以从截图开始，也可以直接描述页面；只在你要求时打开预览。
+AI 把需求写成 `.rp1`，砚生成可编辑的 `.rp`。文字起稿默认不打开预览；要求照截图还原时，AI 会用实际预览[校对一次](README-RP11.md#截图还原时校对一次)，也可以说「跳过校对」。
 
 <details>
 <summary>展开看提示词示例</summary>

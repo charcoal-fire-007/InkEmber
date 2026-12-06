@@ -6,7 +6,7 @@
 | --- | --- |
 | `engine/` | RP/1 编译、布局渲染、原生 `.rp` 文件读写和三方合并代码，以及对应的语法文档。部分实现已为 Windows CLI、RP 11 和改稿流程调整。 |
 | `engine/assets/mobile-primitives/` | 上游用几何绘图命令生成的手机外框与图标。无厂商图片或字体；设备名只是兼容别名。 |
-| `examples/mobile-panel.rp1`、`tests/` | 动态面板例子、少量测试素材和浏览器验收用的 CDP 客户端；CDP 客户端不参与生成与改稿。 |
+| `examples/mobile-panel.rp1`、`tests/`、`tools/chrome-cdp.mjs` | 动态面板例子、少量测试素材和浏览器 CDP 客户端；客户端用于验收和可选截图校对，不参与生成与改稿。 |
 
 表达式判定、函数表与诊断改进参考 [zee-rp v0.4.8](https://github.com/LilZeeCN/zee-rp/releases/tag/v0.4.8)，原生函数降级按砚的 Axure RP 后端验证，不引入上游画布或服务。
 

@@ -69,7 +69,7 @@ $env:AXURE_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 
 把本仓库和这份使用说明交给一个**能执行本机 Windows 命令**的 AI 即可。写原型源码时，可参考 [RP/1 语法](engine/references/rp-language.md)和[示例](examples/)。比如说「生成一版，不用打开」，AI 调用 `gen`；说「标题改成‘预约挂号’，改完打开看看」，AI 调用 `revise` 后再调用 `preview`。不需要 Computer Use，也没有每次都打开预览的钩子。只能在云端执行命令的 AI 可以写源码，但无法直接操作你电脑上的 Axure。
 
-可以直接这样交代 AI：「先读仓库首页和 Windows 使用说明。每次改稿都保留上一版，告诉我新 `.rp` 和源码在哪里。只有我说要看时才打开预览。」
+接给其他 AI 时，让它先读 [AGENTS.md](AGENTS.md)：文字起稿默认不预览，截图还原任务默认校对一次。说「不要打开预览」或「跳过校对」即可跳过。校对由 AI 在当前聊天中提示，不是每次生成都会运行的钩子。
 
 如果 AI 不确定支持哪些写法，先让它查能力清单；写好后再一次检查多处问题：
 
@@ -79,6 +79,20 @@ $env:AXURE_PYTHON = (Resolve-Path .\.venv\Scripts\python.exe).Path
 ```
 
 这两个命令输出 JSON，不打开 Axure。诊断通过不等于交互已经在 Axure 预览中验证。
+
+### 截图还原时校对一次
+
+收到**要还原的参考截图**后，AI 在开始校对时说一句「正在对照原图校对。」使用本版 `.rp` 的本机预览地址，与原图比较；不截整个桌面。需要 Node.js 22+ 和已安装的 Chrome 或 Edge（可用 `CHROME_BIN` 指定路径）。无需安装浏览器插件。普通生成不使用这些依赖。
+
+```powershell
+$preview = .\bin\axure.cmd preview .\generated\v01\home.rp | ConvertFrom-Json
+if (-not $preview.ok) { throw $preview.message }
+.\bin\axure.cmd proof .\reference.png $preview.url .\generated\v01\proof
+```
+
+`start.html` 会跟到播放器当前页，排除播放器边栏；其他页面请传该页的本机 `.html` URL。原图须是相同页面、相同初始状态的内容视口，先裁掉状态栏、浏览器边框等无关区域。默认按 1× 截图；手机截图若是 3× 像素，用 `--dpr 3`（也支持 2），不拉伸原图。需登录或点击后才能到达的状态不应直接和初始页面比较。
+
+一次运行输出 `actual.png`、`overlay.png` 和 `proof.json` 到**新目录**。AI 对照叠图只修明显问题，字体边缘和两三个像素的偏差不追；最多微调一版，不反复校对。`review` 只代表有候选区域，不代表必须重做；`no-material-difference` 不是像素完全一致或交互验收证明。没有实际预览就不报告校对成功。
 
 ## 6. 遇到问题时
 

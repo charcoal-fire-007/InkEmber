@@ -96,6 +96,10 @@ switch (cmd) {
     process.exitCode = ['completed', 'planned'].includes(result.status) ? 0 : 1;
     break;
   }
+  case 'proof':
+    // Invoked by the agent only for a reference screenshot; never a generation hook.
+    runNode(join(ROOT, 'tools', 'reference-proof.mjs'), rest);
+    break;
   case 'compile': {
     const [spec, outdir] = rest;
     need(spec && outdir, 'axure compile <spec.rp1> <out-dir>');
@@ -120,6 +124,7 @@ switch (cmd) {
     console.log('  axure revise <request.json>                改稿、保留素材、生成新版本（不启动预览）');
     console.log('  axure preview <file.rp> [--refresh]         Windows RP 11：打开文件并触发预览');
     console.log('  axure preview --status | --close           查询/正常关闭工具自己打开的窗口');
+    console.log('  axure proof <reference> <local-page-url> <new-dir> [--dpr 1|2|3]   对照截图校对实际页面一次');
     console.log('  axure compile <spec.rp1> <out-dir>         仅离线编译 + 2x 预览 + 审计');
     console.log('  axure read <file.rp> [--json]              读回校验（三零门禁）');
     console.log('  axure blank <in.rp> <out.rp> [pageName]    无 GUI 修复单页空白模板');
