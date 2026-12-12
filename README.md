@@ -4,9 +4,9 @@
 
 > 「用砚帮我做一个会议室预约的 Axure 原型：能选时间、提交预约并看到确认，做好后打开预览。」
 
-[![用砚生成会议室预约原型，在 Axure 中单独修改页面标题，再到预览里选择银杏 302 并提交预约](docs/images/inkember-demo.gif)](https://raw.githubusercontent.com/charcoal-fire-007/InkEmber/main/docs/media/meeting-room-workflow.mp4)
+https://github.com/user-attachments/assets/50ee7c77-d50c-454e-9e8e-7e6fa0c4fd05
 
-[看完整演示 · 约 34 秒（MP4）](docs/media/meeting-room-workflow.mp4) · [下载片中原型（RP 11 文件和源码）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/meeting-room-rp11.zip) · [跳到快速开始](#快速开始)
+[下载完整视频 · 约 34 秒（1080p，60 fps）](https://raw.githubusercontent.com/charcoal-fire-007/InkEmber/main/docs/media/meeting-room-workflow.mp4) · [下载片中原型（RP 11 文件和源码）](https://github.com/charcoal-fire-007/InkEmber/raw/refs/heads/main/docs/showcase/meeting-room-rp11.zip) · [跳到快速开始](#快速开始)
 
 AI 把需求写成 `.rp1`，砚生成可编辑的 `.rp`。文字起稿默认不打开预览；要求照截图还原时，AI 会用实际预览[校对一次](README-RP11.md#截图还原时校对一次)，也可以说「跳过校对」。
 
